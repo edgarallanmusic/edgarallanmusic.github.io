@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTurn(value) {
+      return value == 'w' || value == 'b';
+    }
+
+    function isResult(value) {
+      return value == null || value == 'checkmate' || value == 'stalemate' || value == 'draw';
+    }
+
+    function moveOk(move) {
+      return move.keys().hasAll(['san', 'from', 'to', 'color', 'fen'])
+        && move.san is string && move.san.size() > 0 && move.san.size() < 12
+        && move.from is string && move.from.size() == 2
+        && move.to is string && move.to.size() == 2
+        && (move.color == 'w' || move.color == 'b')
+        && move.fen is string && move.fen.size() > 0 && move.fen.size() < 120
+        && (!('promotion' in move.keys()) || (move.promotion is string && move.promotion.size() == 1));
+    }
+
+    function shape(data) {
+      return data.keys().hasOnly(['fen', 'pgn', 'moves', 'turn', 'lastMoveAt', 'gameOver'])
+        && data.fen is string && data.fen.size() > 0 && data.fen.size() < 120
+        && data.pgn is string && data.pgn.size() < 8000
+        && data.moves is list && data.moves.size() < 400
+        && isTurn(data.turn)
+        && data.lastMoveAt is number
+        && isResult(data.gameOver);
+    }
+
+    function isStart(data) {
+      return shape(data)
+        && data.fen == 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+        && data.pgn == ''
+        && data.turn == 'w'
+        && data.moves.size() == 0
+        && data.gameOver == null;
+    }
+
+    match /games/current {
+      allow read: if true;
+      allow create: if isStart(request.resource.data);
+      allow update: if shape(request.resource.data)
+        && (
+          (
+            resource.data.gameOver == null
+            && request.resource.data.moves.size() == resource.data.moves.size() + 1
+            && moveOk(request.resource.data.moves[request.resource.data.moves.size() - 1])
+          )
+          || (resource.data.gameOver != null && isStart(request.resource.data))
+        );
+    }
+  }
+}

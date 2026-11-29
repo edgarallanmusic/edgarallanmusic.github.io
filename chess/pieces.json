@@ -1,0 +1,246 @@
+{
+  "version": 3,
+  "title": "The Raven's Gambit",
+  "pieces": {
+    "dark-king": {
+      "stem": "dark-king-poe",
+      "name": "Poe",
+      "role": "King",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-king-poe-128.png",
+          "webp": "webp/128/dark-king-poe-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-king-poe-256.png",
+          "webp": "webp/256/dark-king-poe-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-king-poe-512.png",
+          "webp": "webp/512/dark-king-poe-512.webp"
+        }
+      }
+    },
+    "dark-queen": {
+      "stem": "dark-queen-lenore",
+      "name": "Lenore",
+      "role": "Queen",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-queen-lenore-128.png",
+          "webp": "webp/128/dark-queen-lenore-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-queen-lenore-256.png",
+          "webp": "webp/256/dark-queen-lenore-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-queen-lenore-512.png",
+          "webp": "webp/512/dark-queen-lenore-512.webp"
+        }
+      }
+    },
+    "dark-rook": {
+      "stem": "dark-rook-usher",
+      "name": "Usher",
+      "role": "Rook",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-rook-usher-128.png",
+          "webp": "webp/128/dark-rook-usher-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-rook-usher-256.png",
+          "webp": "webp/256/dark-rook-usher-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-rook-usher-512.png",
+          "webp": "webp/512/dark-rook-usher-512.webp"
+        }
+      }
+    },
+    "dark-bishop": {
+      "stem": "dark-bishop-reddeath",
+      "name": "Red Death",
+      "role": "Bishop",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-bishop-reddeath-128.png",
+          "webp": "webp/128/dark-bishop-reddeath-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-bishop-reddeath-256.png",
+          "webp": "webp/256/dark-bishop-reddeath-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-bishop-reddeath-512.png",
+          "webp": "webp/512/dark-bishop-reddeath-512.webp"
+        }
+      }
+    },
+    "dark-knight": {
+      "stem": "dark-knight-metzengerstein",
+      "name": "Metzengerstein",
+      "role": "Knight",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-knight-metzengerstein-128.png",
+          "webp": "webp/128/dark-knight-metzengerstein-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-knight-metzengerstein-256.png",
+          "webp": "webp/256/dark-knight-metzengerstein-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-knight-metzengerstein-512.png",
+          "webp": "webp/512/dark-knight-metzengerstein-512.webp"
+        }
+      }
+    },
+    "dark-pawn": {
+      "stem": "dark-pawn-raven",
+      "name": "Raven",
+      "role": "Pawn",
+      "side": "raven",
+      "files": {
+        "128": {
+          "png": "png/128/dark-pawn-raven-128.png",
+          "webp": "webp/128/dark-pawn-raven-128.webp"
+        },
+        "256": {
+          "png": "png/256/dark-pawn-raven-256.png",
+          "webp": "webp/256/dark-pawn-raven-256.webp"
+        },
+        "512": {
+          "png": "png/512/dark-pawn-raven-512.png",
+          "webp": "webp/512/dark-pawn-raven-512.webp"
+        }
+      }
+    },
+    "ivory-king": {
+      "stem": "ivory-king-nietzsche",
+      "name": "Nietzsche",
+      "role": "King",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-king-nietzsche-128.png",
+          "webp": "webp/128/ivory-king-nietzsche-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-king-nietzsche-256.png",
+          "webp": "webp/256/ivory-king-nietzsche-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-king-nietzsche-512.png",
+          "webp": "webp/512/ivory-king-nietzsche-512.webp"
+        }
+      }
+    },
+    "ivory-queen": {
+      "stem": "ivory-queen-beatrice",
+      "name": "Beatrice",
+      "role": "Queen",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-queen-beatrice-128.png",
+          "webp": "webp/128/ivory-queen-beatrice-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-queen-beatrice-256.png",
+          "webp": "webp/256/ivory-queen-beatrice-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-queen-beatrice-512.png",
+          "webp": "webp/512/ivory-queen-beatrice-512.webp"
+        }
+      }
+    },
+    "ivory-rook": {
+      "stem": "ivory-rook-ministry",
+      "name": "Ministry of Truth",
+      "role": "Rook",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-rook-ministry-128.png",
+          "webp": "webp/128/ivory-rook-ministry-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-rook-ministry-256.png",
+          "webp": "webp/256/ivory-rook-ministry-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-rook-ministry-512.png",
+          "webp": "webp/512/ivory-rook-ministry-512.webp"
+        }
+      }
+    },
+    "ivory-bishop": {
+      "stem": "ivory-bishop-freud",
+      "name": "Freud",
+      "role": "Bishop",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-bishop-freud-128.png",
+          "webp": "webp/128/ivory-bishop-freud-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-bishop-freud-256.png",
+          "webp": "webp/256/ivory-bishop-freud-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-bishop-freud-512.png",
+          "webp": "webp/512/ivory-bishop-freud-512.webp"
+        }
+      }
+    },
+    "ivory-knight": {
+      "stem": "ivory-knight-cellohorse",
+      "name": "Siddhartha",
+      "role": "Knight",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-knight-cellohorse-128.png",
+          "webp": "webp/128/ivory-knight-cellohorse-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-knight-cellohorse-256.png",
+          "webp": "webp/256/ivory-knight-cellohorse-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-knight-cellohorse-512.png",
+          "webp": "webp/512/ivory-knight-cellohorse-512.webp"
+        }
+      }
+    },
+    "ivory-pawn": {
+      "stem": "ivory-pawn-pavlov",
+      "name": "Pavlov's dog",
+      "role": "Pawn",
+      "side": "music",
+      "files": {
+        "128": {
+          "png": "png/128/ivory-pawn-pavlov-128.png",
+          "webp": "webp/128/ivory-pawn-pavlov-128.webp"
+        },
+        "256": {
+          "png": "png/256/ivory-pawn-pavlov-256.png",
+          "webp": "webp/256/ivory-pawn-pavlov-256.webp"
+        },
+        "512": {
+          "png": "png/512/ivory-pawn-pavlov-512.png",
+          "webp": "webp/512/ivory-pawn-pavlov-512.webp"
+        }
+      }
+    }
+  }
+}
