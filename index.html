@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="msvalidate.01" content="02A291EC352BF671E10EC97082B484A0">
-  <title>EdgarAllanMusic — Classic books, turned into sound</title>
-  <meta name="description" content="EdgarAllanMusic turns classic books, big thinkers, and ancient tales into sound. EPs and singles from 2026, and the Music.txt podcast.">
+  <title>Edgar Allan Music — Classic books, turned into sound</title>
+  <meta name="description" content="Classic books, big thinkers, and ancient tales, turned into sound.">
   <meta name="theme-color" content="#100e0c">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://edgarallanmusic.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="EdgarAllanMusic">
+  <meta property="og:site_name" content="Edgar Allan Music">
   <meta property="og:url" content="https://edgarallanmusic.github.io/">
-  <meta property="og:title" content="EdgarAllanMusic — Classic books, turned into sound">
-  <meta property="og:description" content="Classic books, big thinkers, ancient tales, turned into sound.">
+  <meta property="og:title" content="Edgar Allan Music — Classic books, turned into sound">
+  <meta property="og:description" content="Classic books, big thinkers, and ancient tales, turned into sound.">
   <meta property="og:image" content="https://edgarallanmusic.github.io/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A raven perched on old books beside a dripping candle, smoke curling through the dark.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EdgarAllanMusic — Classic books, turned into sound">
-  <meta name="twitter:description" content="Classic books, big thinkers, ancient tales, turned into sound.">
+  <meta name="twitter:title" content="Edgar Allan Music — Classic books, turned into sound">
+  <meta name="twitter:description" content="Classic books, big thinkers, and ancient tales, turned into sound.">
   <meta name="twitter:image" content="https://edgarallanmusic.github.io/assets/og.jpg">
   <meta name="twitter:image:alt" content="A raven perched on old books beside a dripping candle, smoke curling through the dark.">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -59,9 +59,9 @@
   {
     "@context": "https://schema.org",
     "@type": "MusicGroup",
-    "name": "EdgarAllanMusic",
+    "name": "Edgar Allan Music",
     "url": "https://edgarallanmusic.github.io/",
-    "description": "EdgarAllanMusic turns classic books, big thinkers, and ancient tales into sound.",
+    "description": "Classic books, big thinkers, and ancient tales, turned into sound.",
     "image": "https://edgarallanmusic.github.io/assets/og.jpg",
     "sameAs": [
       "https://www.youtube.com/@EdgarAllanMusic9",
@@ -74,7 +74,7 @@
   </script>
 </head>
 <body>
-  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="EdgarAllanMusic">
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Edgar Allan Music">
     <img id="intro-poster" class="intro-media" alt="" width="1280" height="720">
     <video id="intro-video" class="intro-media" playsinline preload="none" disablepictureinpicture></video>
     <button type="button" id="intro-enter" class="intro-enter">Enter</button>
@@ -83,8 +83,11 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/raven-seal-128.png" width="36" height="36" alt="">
-      <span>EdgarAllanMusic</span>
+      <img class="logo-nombre" src="assets/logos/logo-nombre.svg" width="1280" height="300" alt="Edgar Allan Music" onerror="this.parentNode.classList.add('is-fallback')">
+      <span class="brand-fallback">
+        <img src="assets/raven-seal-128.png" width="36" height="36" alt="">
+        <span>Edgar Allan Music</span>
+      </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Open menu</span>
@@ -116,7 +119,7 @@
       </div>
       <div class="hero-copy">
         <p class="eyebrow">A raven, a candle, a page</p>
-        <h1 id="site-title">EdgarAllan<span>Music</span></h1>
+        <h1 id="site-title">Edgar Allan <span>Music</span></h1>
         <p class="tagline">Classic books, big thinkers, ancient tales, turned into sound.</p>
         <div class="hero-actions">
           <a class="btn btn-amber" href="#discography">Open the catalog</a>
@@ -125,16 +128,22 @@
         </div>
       </div>
     </section>
+    <div class="wrap" data-passage></div>
+    <div class="wrap" data-passage></div>
 
     <section id="discography" class="section">
       <div class="wrap">
         <p class="kicker">I · The shelf</p>
         <h2>Discography</h2>
-        <p class="lede">EPs and singles from 2026. Each one starts with a book, a thinker, or an old tale.</p>
+        <p class="lede">Albums, EPs, and singles. Each one starts with a book, a thinker, or an old tale.</p>
         <p class="fine">A listening link appears only where a Spotify page was confirmed. Everything already up lives on the <a href="https://open.spotify.com/artist/6aLrzuqJKxnbfmDIxSzcDb" target="_blank" rel="noopener noreferrer">artist page<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        <div data-passage></div>
+        <div data-passage></div>
         <p class="loading" id="catalog-status">Opening the catalog…</p>
         <div id="featured-root"></div>
         <div id="catalog-root"></div>
+        <div data-passage></div>
+        <div data-passage></div>
         <noscript>
           <p class="fine">The shelf opens with JavaScript. Until then, the <a href="https://open.spotify.com/artist/6aLrzuqJKxnbfmDIxSzcDb">artist page on Spotify</a> is the catalog.</p>
         </noscript>
@@ -145,8 +154,10 @@
       <div class="wrap">
         <p class="kicker">II · After the take</p>
         <h2>Podcasts</h2>
-        <p class="lede">Music.txt is the show on Spotify that walks through how the EPs were made.</p>
+        <p class="lede">Music.txt is the show on Spotify that walks through how the records were made.</p>
         <div id="podcast-root"></div>
+        <div data-passage></div>
+        <div data-passage></div>
       </div>
     </section>
 
@@ -166,17 +177,22 @@
           decoding="async">
         <figcaption>The raven keeps the margin. The candle keeps the hour.</figcaption>
       </figure>
+      <div class="wrap" data-passage></div>
+      <div class="wrap" data-passage></div>
       <div class="wrap prose">
-        <p class="drop">EdgarAllanMusic keeps a candle beside the old books and lets them speak in sound. Orwell’s glass city. Hesse’s river. Dante’s mountain. The second self in Dostoevsky. Nietzsche with the hammer raised. Freud’s couch. Pharaoh’s dream, and the man brought in to read it.</p>
-        <p>Each record is a translation: page to pulse, argument to song. Classic books, big thinkers, ancient tales, turned into sound and left in a darker key.</p>
+        <div data-passage></div>
+        <p class="drop">Edgar Allan Music keeps a candle beside the old books and lets them speak in sound. Orwell’s glass city. Hesse’s river. Dante’s mountain. The second self in Dostoevsky. Nietzsche with the hammer raised. Freud’s couch. Pharaoh’s dream, and the man brought in to read it.</p>
+        <p>Each record is a translation: page to pulse, argument to song. Classic books, big thinkers, and ancient tales, turned into sound.</p>
+        <div data-passage></div>
         <p>A raven watches the margin. The flame does the rest.</p>
-        <h3>How it’s made</h3>
-        <p>The pieces are written and shaped with contemporary instruments. Some of that work is done with generative tools: a machine in the room with the writer. The subject remains the tale. On <a href="#podcasts">Music.txt</a>, a few of the EPs are taken apart afterward, from the first idea to the last take.</p>
+        <div data-passage></div>
+        <div data-passage></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="links">
+    <img class="logo-firma" src="assets/logos/logo-firma.svg" width="720" height="400" alt="Edgar Allan Music" onerror="this.classList.add('is-missing')">
     <img class="footer-seal" src="assets/raven-seal-128.png" width="72" height="72" alt="">
     <p class="kicker">IV · Elsewhere</p>
     <h2>Follow the candle</h2>
@@ -193,9 +209,10 @@
         <li><a href="https://open.spotify.com/artist/6aLrzuqJKxnbfmDIxSzcDb" target="_blank" rel="noopener noreferrer">Spotify<span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
     </nav>
-    <p class="colophon">© 2026 EdgarAllanMusic</p>
+    <p class="colophon">© 2026 Edgar Allan Music</p>
   </footer>
   <script src="js/intro.js"></script>
+  <script src="js/quotes.js"></script>
   <script src="js/main.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/transition.js"></script>

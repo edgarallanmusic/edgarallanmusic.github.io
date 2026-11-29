@@ -18,7 +18,7 @@ To add a release, copy an object inside `"releases"` and edit it:
   "year": 2026,
   "work": "Book title, or null",
   "author": "Author or thinker, or null",
-  "genre": "Only if you actually know it, otherwise null",
+  "genre": null,
   "summary": "One or two sentences.",
   "spotify": [
     {
@@ -90,7 +90,7 @@ To publish a track:
 
 `src` is a path relative to the `visualizer/` folder. When `released` is set, the shelf and the play order put the newest album first. Use mp3 or wav.
 
-The pointer is a small candle-quill. `css/cursor.css` applies it on the home page, the visualizer, and the 404. Links and buttons use the brighter flame. Text fields keep the text cursor.
+The pointer is a raven. Links use a quill, text uses a dagger, loading uses a pocket watch, and help uses the skull on the book. `css/cursor.css` applies the 32px files, and the 64px files on dense screens. Touch devices keep the native cursor.
 
 ## GitHub Pages
 

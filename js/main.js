@@ -81,6 +81,7 @@
       catalogRoot.appendChild(soon);
     }
     var groups = [
+      { id: "album", label: "Albums" },
       { id: "ep", label: "EPs" },
       { id: "single", label: "Singles" }
     ];
@@ -96,8 +97,8 @@
       });
       items.sort(newestFirst);
       if (!items.length) return;
-      catalogRoot.appendChild(el("p", { class: "group-label", text: group.label }));
-      var list = el("ul", { class: "cards" });
+      catalogRoot.appendChild(el("h3", { class: "group-label", text: group.label }));
+      var list = el("ul", { class: group.id === "album" ? "cards cards-albums" : "cards" });
       items.forEach(function (release) {
         list.appendChild(renderCard(release, episodes));
       });
@@ -114,13 +115,14 @@
         : (release.year ? el("span", { class: "year", text: String(release.year) }) : null)
     ]);
     var cover = localImage(release.cover);
+    var wide = !!release.coverWide;
     var body = [
       cover ? el("img", {
-        class: "release-cover",
+        class: wide ? "release-cover is-wide" : "release-cover",
         src: cover,
         alt: "",
-        width: "1200",
-        height: "1200"
+        width: wide ? "1200" : "1200",
+        height: wide ? "675" : "1200"
       }) : null,
       top,
       el("h3", { text: release.title || "Untitled" })
@@ -130,9 +132,6 @@
     }
     if (release.author) {
       body.push(originLine("By", release.author));
-    }
-    if (release.genre) {
-      body.push(el("p", { class: "genre", text: release.genre }));
     }
     if (release.summary) {
       body.push(el("p", { class: "summary", text: release.summary }));
@@ -174,6 +173,13 @@
         "btn btn-amber",
         "Listen to " + (primary.title || release.title) + " on Spotify"
       ));
+      if (release.format === "album") {
+        actions.appendChild(el("a", {
+          class: "btn btn-ghost",
+          href: "visualizer/",
+          text: "Open the visualizer"
+        }));
+      }
       var panelId = "player-" + (release.id || primary.id || "release");
       var panel = el("div", { class: "embed-panel", id: panelId });
       panel.hidden = true;
@@ -201,7 +207,9 @@
       body.push(panel);
     }
 
-    return el("li", {}, [el("article", { class: upcoming ? "card card-upcoming" : "card" }, body)]);
+    var cardClass = upcoming ? "card card-upcoming" : "card";
+    if (cover) cardClass += " has-cover";
+    return el("li", {}, [el("article", { class: cardClass }, body)]);
   }
 
   var previewAudios = [];
@@ -329,6 +337,7 @@
   }
 
   function formatLabel(format) {
+    if (format === "album") return "Album";
     if (format === "ep") return "EP";
     if (format === "single") return "Single";
     if (!format) return "Release";
