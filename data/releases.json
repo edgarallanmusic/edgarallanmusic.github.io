@@ -4,7 +4,7 @@
     "releaseId": "ecceh-revalued",
     "spotifyId": "ecceh-revalued",
     "kicker": "Latest on the stand",
-    "text": "Nietzsche’s Ecce Homo, and how one becomes what one is. Five tracks, from Becoming the flame to Dynamite, in heavy fuzz and industrial fire."
+    "text": "Nietzsche’s Ecce Homo, and how one becomes what one is. Five tracks, from Becoming the Flame to Dynamite."
   },
   "podcast": {
     "title": "Music.txt",
@@ -30,12 +30,12 @@
     {
       "id": "ecceh-revalued",
       "title": "EcceH.text (Revalued)",
-      "format": "ep",
+      "format": "album",
       "year": 2026,
       "work": "Ecce Homo",
       "author": "Friedrich Nietzsche",
       "genre": null,
-      "summary": "Nietzsche’s Ecce Homo, and how one becomes what one is. Five tracks, from Becoming the flame to Dynamite, in heavy fuzz and industrial fire.",
+      "summary": "Nietzsche’s Ecce Homo, and how one becomes what one is. Five tracks, from Becoming the Flame to Dynamite.",
       "cover": "visualizer/assets/ecceh/cover-1200.jpg",
       "spotify": [
         {
@@ -57,12 +57,12 @@
     {
       "id": "1984s-text",
       "title": "1984s.text (Rectified)",
-      "format": "ep",
+      "format": "album",
       "year": 2026,
       "work": "Nineteen Eighty-Four",
       "author": "George Orwell",
-      "genre": "Darkwave",
-      "summary": "A city of glass, and a face that does not sleep. Cold keys for a book in which the screen looks back.",
+      "genre": null,
+      "summary": "A city of glass, and a face that does not sleep. A book in which the screen looks back.",
       "spotify": [
         {
           "id": "1984s-rectified",
@@ -78,17 +78,18 @@
           "note": "Earlier pressing"
         }
       ],
-      "released": "2026-11-12"
+      "released": "2026-11-12",
+      "cover": "assets/covers/1984s-rectified.jpg"
     },
     {
       "id": "siddhartha-reawakened",
       "title": "Sidd-hartha.text (Reawakened)",
-      "format": "ep",
+      "format": "album",
       "year": 2026,
       "work": "Siddhartha",
       "author": "Hermann Hesse",
-      "genre": "90s boom-bap",
-      "summary": "From temple to river to unity. A 90s boom-bap telling of Hesse’s seeker, walking until the self goes quiet.",
+      "genre": null,
+      "summary": "From temple to river to unity. Hesse’s seeker, walking until the self goes quiet.",
       "spotify": [
         {
           "id": "siddhartha-reawakened",
@@ -104,12 +105,13 @@
           "note": "Earlier pressing"
         }
       ],
-      "released": "2026-11-08"
+      "released": "2026-11-08",
+      "cover": "assets/covers/siddhartha-reawakened.jpg"
     },
     {
       "id": "you-kant",
       "title": "You Kan't (Reconditioned)",
-      "format": "ep",
+      "format": "album",
       "year": 2026,
       "work": null,
       "author": "Ivan Pavlov and B. F. Skinner",
@@ -130,7 +132,9 @@
           "note": "Earlier pressing"
         }
       ],
-      "released": "2026-11-04"
+      "released": "2026-11-04",
+      "cover": "assets/covers/you-kant.jpg",
+      "coverWide": true
     },
     {
       "id": "the-double",
@@ -139,8 +143,8 @@
       "year": 2026,
       "work": "The Double",
       "author": "Fyodor Dostoevsky",
-      "genre": "Nu-metal",
-      "summary": "A man meets the other man who wears his face. Nu-metal for the laugh in the doorway that is his, and is not.",
+      "genre": null,
+      "summary": "A man meets the other man who wears his face. The laugh in the doorway that is his, and is not.",
       "spotify": [
         {
           "id": "the-double",
@@ -158,8 +162,8 @@
       "year": 2026,
       "work": "The Divine Comedy",
       "author": "Dante Alighieri",
-      "genre": "Symphonic metal",
-      "summary": "The mountain after the pit. Choir and iron for the climb, each ledge a weight learning how to rise.",
+      "genre": null,
+      "summary": "The mountain after the pit. Each ledge a weight learning how to rise.",
       "spotify": [
         {
           "id": "purgatorio",

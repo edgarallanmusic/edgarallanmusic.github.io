@@ -192,7 +192,31 @@ a:hover {
   white-space: nowrap;
 }
 
-.brand img {
+.logo-nombre {
+  display: block;
+  width: min(280px, 62vw);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.brand-fallback {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand.is-fallback .logo-nombre {
+  display: none;
+}
+
+.brand.is-fallback .brand-fallback {
+  display: flex;
+}
+
+.brand-fallback img {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -539,6 +563,51 @@ h2::after {
   object-fit: cover;
 }
 
+.release-cover.is-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.card.has-cover {
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.passage {
+  margin: 3.1rem auto;
+  max-width: 38rem;
+  padding: 0 1rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 700ms ease, transform 700ms ease;
+  pointer-events: none;
+}
+
+.passage p {
+  margin: 0;
+  color: var(--parchment);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.passage cite {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--amber);
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.passage.is-in {
+  opacity: 0.86;
+  transform: none;
+}
+
 .coming {
   color: var(--amber-hot);
   font-family: var(--display);
@@ -791,13 +860,30 @@ h2::after {
   scroll-margin-top: 5rem;
 }
 
+.logo-firma {
+  display: block;
+  width: min(220px, 72vw);
+  height: auto;
+  margin: 0 auto 0.85rem;
+}
+
 .footer-seal {
+  display: none;
   width: 72px;
   height: 72px;
+  margin: 0 auto 0.85rem;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--amber);
   box-shadow: 0 0 24px rgba(232, 168, 74, 0.2);
+}
+
+.logo-firma.is-missing {
+  display: none;
+}
+
+.logo-firma.is-missing + .footer-seal {
+  display: block;
 }
 
 .site-footer h2 {
@@ -1033,6 +1119,10 @@ h2::after {
   .cards {
     grid-template-columns: 1fr 1fr 1fr;
   }
+
+  .cards-albums {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1047,6 +1137,12 @@ h2::after {
 
   .card:hover {
     transform: none;
+  }
+
+  .passage {
+    opacity: 0.86;
+    transform: none;
+    transition: none;
   }
 }
 

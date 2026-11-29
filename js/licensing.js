@@ -28,7 +28,7 @@
         link.rel = "noopener noreferrer";
         link.appendChild(document.createTextNode(release.title || primary.title || "Release"));
         var kind = document.createElement("small");
-        kind.textContent = release.format === "ep" ? "EP" : release.format === "single" ? "Single" : "Release";
+        kind.textContent = release.format === "album" ? "Album" : release.format === "ep" ? "EP" : release.format === "single" ? "Single" : "Release";
         link.appendChild(kind);
         var hidden = document.createElement("span");
         hidden.className = "sr-only";
