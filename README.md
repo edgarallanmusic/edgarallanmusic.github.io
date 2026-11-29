@@ -92,6 +92,20 @@ To publish a track:
 
 The pointer is a raven. Links use a quill, text uses a dagger, loading uses a pocket watch, and help uses the skull on the book. `css/cursor.css` applies the 32px files, and the 64px files on dense screens. Touch devices keep the native cursor.
 
+## The Raven's Gambit
+
+The shared board is [chess/](chess/). One game, no clock. A visitor makes one legal move for the side to move, then waits. The board stays on the starting position, with the line “The board is opening soon,” until Firebase is configured.
+
+To open the live board:
+
+1. In the [Firebase console](https://console.firebase.google.com), create a project.
+2. Add a web app. Copy the config. The keys the page reads are `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, and `appId`.
+3. Create a Cloud Firestore database.
+4. Paste those six values into [`chess/firebase-config.js`](chess/firebase-config.js), replacing every `TODO`.
+5. Publish [`firestore.rules`](firestore.rules). In the console, open Firestore → Rules and paste the file, or from a Firebase CLI checkout run `firebase deploy --only firestore:rules`.
+
+The only document is `games/current` (`fen`, `pgn`, `moves`, `turn`, `lastMoveAt`, `gameOver`). The first visitor creates it. Moves are written in a transaction that refuses a stale position.
+
 ## GitHub Pages
 
 This is a user site. GitHub serves it from the default branch `main`, from the repository root, at `https://edgarallanmusic.github.io`.

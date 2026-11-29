@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Raven's Gambit — Edgar Allan Music</title>
+  <meta name="description" content="A shared board. Make one move, then pass the quill to the next visitor.">
+  <meta name="theme-color" content="#6E1F24">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://edgarallanmusic.github.io/chess/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Edgar Allan Music">
+  <meta property="og:title" content="The Raven's Gambit — Edgar Allan Music">
+  <meta property="og:description" content="Make one move, then pass the quill to the next visitor.">
+  <meta property="og:url" content="https://edgarallanmusic.github.io/chess/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/cursor.css">
+  <link rel="stylesheet" href="../css/transition.css">
+  <link rel="stylesheet" href="chess.css">
+</head>
+<body class="page-chess">
+  <a class="skip" href="#board">Skip to the board</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img class="logo-nombre" data-logo="../assets/logos/logo-nombre.svg" width="1280" height="300" alt="Edgar Allan Music">
+      <span class="brand-fallback">
+        <img src="../assets/raven-seal-128.png" width="36" height="36" alt="">
+        <span>Edgar Allan Music</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="../index.html#discography">Discography</a>
+      <a href="../visualizer/">Visualizer</a>
+      <a href="./" aria-current="page">Chess</a>
+      <a href="../licensing/">Licensing</a>
+      <a href="../index.html#podcasts">Podcasts</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#links">Links</a>
+    </nav>
+  </header>
+
+  <main class="gambit" id="content">
+    <h1 class="gambit-title">The Raven's Gambit</h1>
+    <p class="gambit-sub">Make one move, then pass the quill to the next visitor.</p>
+    <div class="gambit-stage">
+      <div class="board-frame" id="board">
+        <img class="board-skin" src="board/board-1024.webp" width="1024" height="1024" alt="">
+        <div class="squares" id="squares" role="grid" aria-label="The shared board"></div>
+        <p class="quote" id="piece-quote" hidden></p>
+      </div>
+      <aside class="panel" aria-live="polite">
+        <h2 class="turn" id="turn">The Music to move</h2>
+        <p class="notice" id="notice" hidden>The board is opening soon.</p>
+        <p class="passed" id="passed" hidden>The quill is with the next visitor.</p>
+        <p class="last-label">Last move</p>
+        <p class="last-move" id="last-move">—</p>
+        <p class="list-label">The quill so far</p>
+        <ol class="moves" id="moves"></ol>
+        <div class="promo" id="promo" hidden></div>
+        <p class="blurb">A public game, without a clock. Make one move, then pass the quill to the next visitor.</p>
+        <p class="mates">If The Raven mates: Nevermore.<br>If The Music mates: Amor fati.</p>
+        <button type="button" class="btn btn-ghost" id="new-game" hidden>New game</button>
+        <div class="tools" aria-hidden="true">
+          <svg class="quill" viewBox="0 0 140 36">
+            <path d="M8 28 C28 26 48 18 70 14 C96 9 118 8 132 6" fill="none" stroke="#F8ECDB" stroke-width="1.4"/>
+            <path d="M8 28 C22 20 40 16 62 14 C40 22 24 28 10 30 Z" fill="#F8ECDB"/>
+            <path d="M124 8 L136 4 L130 14 Z" fill="#e8a84a"/>
+          </svg>
+          <svg class="candle" viewBox="0 0 40 92">
+            <ellipse cx="20" cy="14" rx="5" ry="8" fill="#ffd27a"/>
+            <rect x="18.5" y="18" width="3" height="7" fill="#1a1208"/>
+            <rect x="13" y="24" width="14" height="58" rx="1.5" fill="#F8ECDB"/>
+            <rect x="13" y="24" width="4" height="58" fill="#e7d7c0"/>
+          </svg>
+          <p class="mobile-mark"><a href="../index.html">Edgar Allan Music</a></p>
+        </div>
+      </aside>
+    </div>
+    <footer class="gambit-foot">
+      <a href="../index.html">Edgar Allan Music</a>
+      <span>A shared board · no timer</span>
+    </footer>
+  </main>
+  <script src="../js/logos.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script src="../js/transition.js"></script>
+  <script type="module" src="chess.js"></script>
+</body>
+</html>
