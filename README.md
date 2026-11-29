@@ -90,7 +90,7 @@ To publish a track:
 
 `src` is a path relative to the `visualizer/` folder. When `released` is set, the shelf and the play order put the newest album first. Use mp3 or wav.
 
-The pointer is a raven. Links use a quill, text uses a dagger, and a pocket watch marks loading. `css/cursor.css` applies them. Touch devices keep the native cursor. Replace a file in `assets/cursor/` to change a shape.
+The pointer is a raven. Links use a quill, text uses a dagger, loading uses a pocket watch, and help uses the skull on the book. `css/cursor.css` applies the 32px files, and the 64px files on dense screens. Touch devices keep the native cursor.
 
 ## GitHub Pages
 

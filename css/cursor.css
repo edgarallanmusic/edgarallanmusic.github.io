@@ -1,15 +1,80 @@
-/* Gothic pointer. Hotspots: raven beak (4, 14), quill nib (7, 27),
-   dagger point (16, 3), watch center (16, 16).
-   Swap a file in assets/cursor/ to replace a shape. Touch keeps the native cursor. */
+/* Gothic cursors, cut from the reference. Hotspots are the 32px pair,
+   including when the 2x file is used. Touch keeps the native cursor. */
 
 html {
-  cursor: url("../assets/cursor/raven.svg") 4 14, auto;
+  cursor: url("../assets/cursor/raven-32.png") 3 3,
+    image-set(
+      url("../assets/cursor/raven-32.png") 1x,
+      url("../assets/cursor/raven-64.png") 2x
+    ) 3 3,
+    auto;
+}
+
+p,
+li,
+span,
+blockquote,
+figcaption,
+cite,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.summary,
+.lede,
+.fine,
+.prose,
+.origin,
+.tagline,
+.footer-tag,
+.colophon {
+  cursor: url("../assets/cursor/dagger-32.png") 3 3,
+    image-set(
+      url("../assets/cursor/dagger-32.png") 1x,
+      url("../assets/cursor/dagger-64.png") 2x
+    ) 3 3,
+    text;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input:not([type]),
+textarea,
+select,
+[contenteditable="true"] {
+  cursor: url("../assets/cursor/dagger-32.png") 3 3,
+    image-set(
+      url("../assets/cursor/dagger-32.png") 1x,
+      url("../assets/cursor/dagger-64.png") 2x
+    ) 3 3,
+    text;
+}
+
+[title],
+abbr,
+.help,
+dfn {
+  cursor: url("../assets/cursor/skull-book-32.png") 19 14,
+    image-set(
+      url("../assets/cursor/skull-book-32.png") 1x,
+      url("../assets/cursor/skull-book-64.png") 2x
+    ) 19 14,
+    help;
 }
 
 a[href],
-a.btn,
+a[href] *,
 button,
+button *,
 .btn,
+.btn *,
 .nav-toggle,
 summary,
 label,
@@ -19,52 +84,38 @@ input[type="submit"],
 input[type="reset"],
 input[type="checkbox"],
 input[type="radio"],
-input[type="file"] {
-  cursor: url("../assets/cursor/quill.svg") 7 27, pointer;
+input[type="file"],
+input[type="range"] {
+  cursor: url("../assets/cursor/quill-32.png") 3 3,
+    image-set(
+      url("../assets/cursor/quill-32.png") 1x,
+      url("../assets/cursor/quill-64.png") 2x
+    ) 3 3,
+    pointer;
 }
 
+html.is-loading,
+body.is-loading,
+.is-loading,
 .loading,
 progress {
-  cursor: url("../assets/cursor/watch.svg") 16 16, progress;
+  cursor: url("../assets/cursor/watch-32.png") 15 19,
+    image-set(
+      url("../assets/cursor/watch-32.png") 1x,
+      url("../assets/cursor/watch-64.png") 2x
+    ) 15 19,
+    progress;
 }
 
-p,
-h1,
-h2,
-h3,
-li,
-blockquote,
-figcaption,
-.summary,
-.lede,
-.fine,
-.prose,
-.origin,
-.tagline,
-.footer-tag,
-.colophon,
-cite {
-  cursor: url("../assets/cursor/dagger.svg") 16 3, text;
-}
-
-a[href],
-a[href] *,
-button,
-button *,
-.btn,
-.btn * {
-  cursor: url("../assets/cursor/quill.svg") 7 27, pointer;
-}
-
-input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="image"]),
-textarea,
-select,
-[contenteditable="true"] {
-  cursor: url("../assets/cursor/dagger.svg") 16 3, text;
-}
-
-input[type="range"] {
-  cursor: url("../assets/cursor/quill.svg") 7 27, pointer;
+html.is-waiting,
+body.is-waiting,
+.is-waiting {
+  cursor: url("../assets/cursor/watch-32.png") 15 19,
+    image-set(
+      url("../assets/cursor/watch-32.png") 1x,
+      url("../assets/cursor/watch-64.png") 2x
+    ) 15 19,
+    wait;
 }
 
 html.cursor-hidden,
