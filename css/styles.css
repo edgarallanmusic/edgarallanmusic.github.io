@@ -169,9 +169,9 @@ a:hover {
   justify-content: space-between;
   gap: 0.4rem 1rem;
   padding: 0.7rem 1rem;
-  background: rgba(16, 14, 12, 0.92);
-  border-bottom: 1px solid rgba(232, 168, 74, 0.22);
-  backdrop-filter: blur(12px);
+  background: #6E1F24;
+  border-bottom: 0;
+  color: #F8ECDB;
 }
 
 .brand {
@@ -196,10 +196,11 @@ a:hover {
   display: block;
   width: min(280px, 62vw);
   height: auto;
+  aspect-ratio: 1280 / 300;
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: transparent;
+  background: #6E1F24;
 }
 
 .brand-fallback {
@@ -275,7 +276,7 @@ a:hover {
 }
 
 .site-nav a {
-  color: var(--cream-dim);
+  color: #F8ECDB;
   text-decoration: none;
   font-family: var(--display);
   font-size: 1.35rem;
@@ -853,18 +854,27 @@ h2::after {
   margin-top: 4rem;
   padding: 3.2rem 1.15rem 2.4rem;
   text-align: center;
-  border-top: 1px solid rgba(232, 168, 74, 0.24);
-  background:
-    radial-gradient(520px 220px at 50% 0%, rgba(122, 36, 51, 0.2), transparent 70%),
-    #0c0a09;
+  border-top: 0;
+  background: #6E1F24;
+  color: #F8ECDB;
   scroll-margin-top: 5rem;
+}
+
+.site-footer h2,
+.site-footer .footer-tag,
+.site-footer .footer-nav a,
+.site-footer .socials a,
+.site-footer .colophon {
+  color: #F8ECDB;
 }
 
 .logo-firma {
   display: block;
   width: min(220px, 72vw);
   height: auto;
+  aspect-ratio: 720 / 400;
   margin: 0 auto 0.85rem;
+  background: #6E1F24;
 }
 
 .footer-seal {
