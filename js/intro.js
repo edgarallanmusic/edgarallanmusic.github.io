@@ -143,5 +143,6 @@
     try { video.load(); } catch (e) {}
     root.classList.remove("intro-pending", "intro-live");
     if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    document.dispatchEvent(new CustomEvent("eam-intro-done"));
   }
 })();
