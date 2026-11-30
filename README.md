@@ -94,17 +94,9 @@ The pointer is a raven. Links use a quill, text uses a dagger, loading uses a po
 
 ## The Raven's Gambit
 
-The shared board is [chess/](chess/). One game, no clock. A visitor makes one legal move for the side to move, then waits. The board stays on the starting position, with the line “The board is opening soon,” until Firebase is configured.
+The shared board is [chess/](chess/). One game, no clock. A visitor makes one legal move for the side to move, then waits. The web config for project `edgarallanmusic-b571d` is in [`chess/firebase-config.js`](chess/firebase-config.js). Rules are in [`firestore.rules`](firestore.rules).
 
-To open the live board:
-
-1. In the [Firebase console](https://console.firebase.google.com), create a project.
-2. Add a web app. Copy the config. The keys the page reads are `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, and `appId`.
-3. Create a Cloud Firestore database.
-4. Paste those six values into [`chess/firebase-config.js`](chess/firebase-config.js), replacing every `TODO`.
-5. Publish [`firestore.rules`](firestore.rules). In the console, open Firestore → Rules and paste the file, or from a Firebase CLI checkout run `firebase deploy --only firestore:rules`.
-
-The only document is `games/current` (`fen`, `pgn`, `moves`, `turn`, `lastMoveAt`, `gameOver`). The first visitor creates it. Moves are written in a transaction that refuses a stale position.
+The only document is `games/current` (`fen`, `pgn`, `moves`, `turn`, `lastMoveAt`, `gameOver`). The first visitor creates it. Moves are written in a transaction that refuses a stale position. A Spotify playlist sits beside the board.
 
 ## GitHub Pages
 

@@ -1,15 +1,13 @@
-/* TODO: Create a Firebase project, enable Cloud Firestore, and paste the
-   web app config below. Steps are in the README, under "The Raven's Gambit".
-   Leave every value as TODO until then. The page shows the starting
-   position and does not open the shared board. */
+/* Web app config for the edgarallanmusic-b571d Firebase project.
+   These are public client identifiers. Firestore rules live in firestore.rules. */
 
 export const firebaseConfig = {
-  apiKey: "TODO",
-  authDomain: "TODO",
-  projectId: "TODO",
-  storageBucket: "TODO",
-  messagingSenderId: "TODO",
-  appId: "TODO"
+  apiKey: "AIzaSyDpHH-Riz6tgvPQUF22OMNdnjX4wPCHNaI",
+  authDomain: "edgarallanmusic-b571d.firebaseapp.com",
+  projectId: "edgarallanmusic-b571d",
+  storageBucket: "edgarallanmusic-b571d.firebasestorage.app",
+  messagingSenderId: "81067086223",
+  appId: "1:81067086223:web:aec9a935069856b4cdfbfa"
 };
 
 export function firebaseReady() {
