@@ -19,9 +19,8 @@ service cloud.firestore {
         && (!('promotion' in move.keys()) || (move.promotion is string && move.promotion.size() == 1));
     }
 
-    function shape(data) {
-      return data.keys().hasOnly(['fen', 'pgn', 'moves', 'turn', 'lastMoveAt', 'gameOver'])
-        && data.fen is string && data.fen.size() > 0 && data.fen.size() < 120
+    function gameCore(data) {
+      return data.fen is string && data.fen.size() > 0 && data.fen.size() < 120
         && data.pgn is string && data.pgn.size() < 8000
         && data.moves is list && data.moves.size() < 400
         && isTurn(data.turn)
@@ -29,13 +28,96 @@ service cloud.firestore {
         && isResult(data.gameOver);
     }
 
-    function isStart(data) {
-      return shape(data)
-        && data.fen == 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+    function shape(data) {
+      return data.keys().hasOnly(['fen', 'pgn', 'moves', 'turn', 'lastMoveAt', 'gameOver'])
+        && gameCore(data);
+    }
+
+    function startPosition(data) {
+      return data.fen == 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
         && data.pgn == ''
         && data.turn == 'w'
         && data.moves.size() == 0
         && data.gameOver == null;
+    }
+
+    function isStart(data) {
+      return shape(data) && startPosition(data);
+    }
+
+    function uidOk(value) {
+      return value == null || (value is string && value.size() >= 20 && value.size() < 128);
+    }
+
+    function roomKeys(data) {
+      return data.keys().hasOnly([
+        'fen', 'pgn', 'moves', 'turn', 'lastMoveAt', 'gameOver',
+        'createdAt', 'expireAt', 'whiteUid', 'blackUid'
+      ]);
+    }
+
+    function roomFresh(data) {
+      return data.createdAt is timestamp
+        && data.expireAt is timestamp
+        && data.createdAt > request.time - duration.value(5, 'm')
+        && data.createdAt < request.time + duration.value(5, 'm')
+        && data.expireAt == data.createdAt + duration.value(24, 'h')
+        && data.whiteUid == null
+        && data.blackUid == null;
+    }
+
+    function sameMeta(after, before) {
+      return after.createdAt == before.createdAt
+        && after.expireAt == before.expireAt
+        && after.whiteUid == before.whiteUid
+        && after.blackUid == before.blackUid;
+    }
+
+    function sameBoard(after, before) {
+      return after.fen == before.fen
+        && after.pgn == before.pgn
+        && after.moves == before.moves
+        && after.turn == before.turn
+        && after.lastMoveAt == before.lastMoveAt
+        && after.gameOver == before.gameOver;
+    }
+
+    function claimWhite() {
+      return resource.data.whiteUid == null
+        && request.resource.data.whiteUid == request.auth.uid
+        && request.resource.data.blackUid == resource.data.blackUid
+        && resource.data.blackUid != request.auth.uid
+        && sameBoard(request.resource.data, resource.data);
+    }
+
+    function claimBlack() {
+      return resource.data.blackUid == null
+        && request.resource.data.blackUid == request.auth.uid
+        && request.resource.data.whiteUid == resource.data.whiteUid
+        && resource.data.whiteUid != request.auth.uid
+        && sameBoard(request.resource.data, resource.data);
+    }
+
+    function seatedToMove() {
+      return request.auth.uid == (resource.data.turn == 'w' ? resource.data.whiteUid : resource.data.blackUid);
+    }
+
+    function oneMove() {
+      return resource.data.gameOver == null
+        && request.resource.data.moves.size() > 0
+        && request.resource.data.moves.size() == resource.data.moves.size() + 1
+        && moveOk(request.resource.data.moves[request.resource.data.moves.size() - 1])
+        && request.resource.data.moves[request.resource.data.moves.size() - 1].color == resource.data.turn
+        && request.resource.data.moves[request.resource.data.moves.size() - 1].fen == request.resource.data.fen
+        && request.resource.data.turn == (resource.data.turn == 'w' ? 'b' : 'w')
+        && sameMeta(request.resource.data, resource.data);
+    }
+
+    function roomReset() {
+      return resource.data.gameOver != null
+        && startPosition(request.resource.data)
+        && sameMeta(request.resource.data, resource.data)
+        && (request.auth.uid == resource.data.whiteUid || request.auth.uid == resource.data.blackUid);
     }
 
     match /games/current {
@@ -49,6 +131,29 @@ service cloud.firestore {
             && moveOk(request.resource.data.moves[request.resource.data.moves.size() - 1])
           )
           || (resource.data.gameOver != null && isStart(request.resource.data))
+        );
+    }
+
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && roomId.matches('^[a-z0-9]{8}$')
+        && roomKeys(request.resource.data)
+        && gameCore(request.resource.data)
+        && startPosition(request.resource.data)
+        && roomFresh(request.resource.data);
+      allow update: if request.auth != null
+        && resource != null
+        && roomId.matches('^[a-z0-9]{8}$')
+        && roomKeys(request.resource.data)
+        && gameCore(request.resource.data)
+        && uidOk(request.resource.data.whiteUid)
+        && uidOk(request.resource.data.blackUid)
+        && (
+          claimWhite()
+          || claimBlack()
+          || (seatedToMove() && oneMove())
+          || roomReset()
         );
     }
   }
