@@ -7,12 +7,48 @@
 
   var navToggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var lastY = window.scrollY || 0;
+    var scrollFrame = 0;
+
+    function menuOpen() {
+      return !!(nav && nav.classList.contains("is-open"));
+    }
+
+    function revealHeader() {
+      header.classList.remove("is-hidden");
+    }
+
+    function onScroll() {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(function () {
+        scrollFrame = 0;
+        var y = window.scrollY || 0;
+        if (y < 0) y = 0;
+        if (menuOpen() || y <= 2) {
+          revealHeader();
+          lastY = y;
+          return;
+        }
+        var delta = y - lastY;
+        if (delta > 6) header.classList.add("is-hidden");
+        else if (delta < -6) revealHeader();
+        else return;
+        lastY = y;
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    header.addEventListener("focusin", revealHeader);
+  }
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
       var label = navToggle.querySelector(".sr-only");
       if (label) label.textContent = open ? "Close menu" : "Open menu";
+      if (open && header) header.classList.remove("is-hidden");
     });
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
