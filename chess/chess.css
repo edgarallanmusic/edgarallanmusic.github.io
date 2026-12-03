@@ -78,9 +78,12 @@
 }
 
 .square img {
-  width: 92%;
-  height: 92%;
+  width: 96%;
+  height: 96%;
+  align-self: end;
+  justify-self: center;
   object-fit: contain;
+  object-position: center bottom;
   pointer-events: none;
   user-select: none;
 }
@@ -345,9 +348,14 @@
 }
 
 @media (min-width: 900px) {
+  .gambit {
+    width: min(1700px, calc(100% - 2rem));
+  }
+
   .gambit-stage {
-    grid-template-columns: minmax(0, 740px) minmax(22rem, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: auto minmax(28rem, 31rem);
+    justify-content: center;
+    gap: 1.15rem;
   }
 
   .listen iframe {
@@ -355,11 +363,15 @@
   }
 
   .board-frame {
-    width: min(100%, 740px);
+    /* The marble margin is 7.8125% per side, so the 8x8 is 84.375% of the frame.
+       Capping the frame at 80vh / 0.84375 keeps that 8x8 near 80vh, about 1.35x
+       the old board on a 1080p desktop. */
+    width: min(calc(100vw - 34rem), calc(80vh / 0.84375));
   }
 
   .panel {
     min-height: 100%;
+    width: min(31rem, 100%);
   }
 }
 
