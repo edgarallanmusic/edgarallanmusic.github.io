@@ -2,6 +2,7 @@ import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 import { firebaseConfig, firebaseReady } from "./firebase-config.js";
 
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+const DAY_MS = 24 * 60 * 60 * 1000;
 const MOVED_KEY = "eam-chess-fen";
 const PIECE_KEY = {
   wk: "ivory-king",
@@ -18,6 +19,12 @@ const PIECE_KEY = {
   bp: "dark-pawn"
 };
 
+const query = new URLSearchParams(location.search);
+const rawRoom = query.get("room");
+const inRoom = rawRoom !== null;
+const roomId = /^[a-z0-9]{8}$/.test(rawRoom || "") ? rawRoom : "";
+const useEmulator = (location.hostname === "localhost" || location.hostname === "127.0.0.1") && query.get("emulator") === "1";
+
 const turnEl = document.getElementById("turn");
 const noticeEl = document.getElementById("notice");
 const passedEl = document.getElementById("passed");
@@ -27,13 +34,27 @@ const squaresEl = document.getElementById("squares");
 const newBtn = document.getElementById("new-game");
 const promoEl = document.getElementById("promo");
 const quoteEl = document.getElementById("piece-quote");
+const subEl = document.getElementById("gambit-sub");
+const blurbEl = document.getElementById("blurb");
+const footEl = document.getElementById("foot-note");
+const roleEl = document.getElementById("room-role");
+const timeEl = document.getElementById("room-time");
+const seatsEl = document.getElementById("seats");
+const claimRavenBtn = document.getElementById("claim-raven");
+const claimMusicBtn = document.getElementById("claim-music");
+const createBtn = document.getElementById("create-room");
+const copyBtn = document.getElementById("copy-link");
 
 const chess = new Chess();
 let catalog = {};
 let live = false;
+let expired = false;
 let selected = "";
 let pendingPromo = null;
 let currentFen = START_FEN;
+let uid = "";
+let clock = 0;
+let copyTimer = 0;
 
 function initialRecord() {
   return {
@@ -115,7 +136,44 @@ function blocked() {
   return live && ownLastPosition() === currentFen;
 }
 
+function mySeat() {
+  if (!uid || !view) return "";
+  if (view.whiteUid === uid) return "w";
+  if (view.blackUid === uid) return "b";
+  return "";
+}
+
+function canPlay() {
+  if (!live || chess.isGameOver() || expired) return false;
+  if (!inRoom) return !blocked();
+  const seat = mySeat();
+  return !!seat && seat === chess.turn();
+}
+
+function stampMillis(value) {
+  if (!value) return 0;
+  if (typeof value.toMillis === "function") return value.toMillis();
+  if (typeof value.seconds === "number") return value.seconds * 1000 + Math.floor((value.nanoseconds || 0) / 1e6);
+  return 0;
+}
+
+function expiredData(data) {
+  if (!data || !data.expireAt) return true;
+  return stampMillis(data.expireAt) <= Date.now();
+}
+
+function remainText(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  if (hours > 0) return "Closes in " + hours + "h " + minutes + "m";
+  if (minutes > 0) return "Closes in " + minutes + "m " + seconds + "s";
+  return "Closes in " + seconds + "s";
+}
+
 function paint(data) {
+  if (expired) return;
   const over = resultLine(data);
   turnEl.textContent = over || (sideName(chess.turn()) + " to move");
   turnEl.classList.toggle("is-result", !!over);
@@ -135,10 +193,75 @@ function paint(data) {
     row.append(num, white, black);
     movesEl.appendChild(row);
   }
-  newBtn.hidden = !data.gameOver;
-  passedEl.hidden = !blocked() || !!data.gameOver;
+  if (!inRoom) {
+    newBtn.hidden = !data.gameOver;
+    passedEl.textContent = "The quill is with the next visitor.";
+    passedEl.hidden = !blocked() || !!data.gameOver;
+    roleEl.hidden = true;
+    timeEl.hidden = true;
+    seatsEl.hidden = true;
+    copyBtn.hidden = true;
+  } else {
+    paintRoom(data);
+    if (expired) return;
+  }
   paintBoard(last);
   paintPromo();
+}
+
+function paintRoom(data) {
+  const seat = mySeat();
+  const both = !!(data.whiteUid && data.blackUid);
+  const over = !!data.gameOver;
+  claimRavenBtn.hidden = !!data.blackUid || !!seat;
+  claimMusicBtn.hidden = !!data.whiteUid || !!seat;
+  seatsEl.hidden = claimRavenBtn.hidden && claimMusicBtn.hidden;
+  copyBtn.hidden = false;
+  if (seat === "b") {
+    roleEl.hidden = false;
+    roleEl.textContent = "You sit as The Raven.";
+  } else if (seat === "w") {
+    roleEl.hidden = false;
+    roleEl.textContent = "You sit as The Music.";
+  } else if (both) {
+    roleEl.hidden = false;
+    roleEl.textContent = "You are watching.";
+  } else {
+    roleEl.hidden = false;
+    roleEl.textContent = "Choose a chair.";
+  }
+  if (over) {
+    passedEl.hidden = true;
+  } else if (seat && !both) {
+    passedEl.hidden = false;
+    passedEl.textContent = "Waiting for the other chair.";
+  } else if (seat && seat !== chess.turn()) {
+    passedEl.hidden = false;
+    passedEl.textContent = "The quill is with " + sideName(chess.turn()) + ".";
+  } else {
+    passedEl.hidden = true;
+  }
+  newBtn.hidden = !over || !seat;
+  paintTime();
+}
+
+function paintTime() {
+  if (!inRoom || expired || !view || !view.expireAt) {
+    timeEl.hidden = true;
+    return;
+  }
+  const remain = stampMillis(view.expireAt) - Date.now();
+  if (remain <= 0) {
+    showExpired();
+    return;
+  }
+  timeEl.hidden = false;
+  timeEl.textContent = remainText(remain);
+}
+
+function startClock() {
+  if (clock) return;
+  clock = window.setInterval(paintTime, 1000);
 }
 
 function moveLabel(index, move) {
@@ -243,7 +366,7 @@ function paintPromo() {
 
 function onSquare(name) {
   hideQuote();
-  if (!live || chess.isGameOver() || blocked()) {
+  if (!canPlay()) {
     const button = squaresEl.querySelector('[data-square="' + name + '"]');
     if (button && button.dataset.quote) showQuote(button);
     return;
@@ -282,7 +405,7 @@ function viewRecord() {
   return view;
 }
 
-function outcomeOf(game, move) {
+function outcomeOf(game) {
   if (game.isCheckmate()) return "checkmate";
   if (game.isStalemate()) return "stalemate";
   if (game.isDraw()) return "draw";
@@ -290,7 +413,7 @@ function outcomeOf(game, move) {
 }
 
 function commitMove(from, to, promotion) {
-  if (!live || blocked()) return;
+  if (!canPlay()) return;
   const trial = new Chess(currentFen);
   let played;
   try {
@@ -313,11 +436,11 @@ function commitMove(from, to, promotion) {
     moves: view.moves.concat([record]),
     turn: trial.turn(),
     lastMoveAt: Date.now(),
-    gameOver: outcomeOf(trial, played)
+    gameOver: outcomeOf(trial)
   };
   const expected = currentFen;
   writeMove(expected, next).then(function () {
-    rememberMove(next.fen);
+    if (!inRoom) rememberMove(next.fen);
     if (currentFen === next.fen) paint(view);
   }).catch(function () {
     noticeEl.hidden = false;
@@ -326,7 +449,8 @@ function commitMove(from, to, promotion) {
 }
 
 function resetGame() {
-  if (!live || !view.gameOver) return;
+  if (!live || !view.gameOver || expired) return;
+  if (inRoom && !mySeat()) return;
   writeMove(currentFen, initialRecord(), true).catch(function () {
     noticeEl.hidden = false;
     noticeEl.textContent = "The board could not be cleared.";
@@ -334,9 +458,164 @@ function resetGame() {
 }
 
 let database = null;
+let auth = null;
 let gameRef = null;
+let roomRef = null;
+let openingFirebase = null;
+
+async function openFirebase() {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+  const { getFirestore, connectFirestoreEmulator } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+  const app = initializeApp(firebaseConfig);
+  database = getFirestore(app);
+  if (useEmulator) connectFirestoreEmulator(database, "127.0.0.1", 8181);
+  return app;
+}
+
+function ensureFirebase() {
+  if (!openingFirebase) openingFirebase = openFirebase();
+  return openingFirebase;
+}
+
+async function signIn() {
+  const app = await ensureFirebase();
+  const { getAuth, connectAuthEmulator, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+  if (!auth) {
+    auth = getAuth(app);
+    if (useEmulator) connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  }
+  const cred = await signInAnonymously(auth);
+  uid = cred.user.uid;
+  return uid;
+}
+
+function randomId() {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let id = "";
+  for (let i = 0; i < bytes.length; i++) id += alphabet[bytes[i] % alphabet.length];
+  return id;
+}
+
+async function createRoom() {
+  if (!firebaseReady()) return;
+  createBtn.disabled = true;
+  try {
+    await signIn();
+    const { doc, runTransaction, Timestamp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    const createdAt = Timestamp.fromDate(new Date());
+    const expireAt = Timestamp.fromMillis(createdAt.toMillis() + DAY_MS);
+    const payload = {
+      fen: START_FEN,
+      pgn: "",
+      moves: [],
+      turn: "w",
+      lastMoveAt: Date.now(),
+      gameOver: null,
+      createdAt: createdAt,
+      expireAt: expireAt,
+      whiteUid: null,
+      blackUid: null
+    };
+    let id = "";
+    for (let attempt = 0; attempt < 3 && !id; attempt++) {
+      const candidate = randomId();
+      try {
+        await runTransaction(database, async function (tx) {
+          const ref = doc(database, "rooms", candidate);
+          const snap = await tx.get(ref);
+          if (snap.exists()) throw new Error("collision");
+          tx.set(ref, payload);
+        });
+        id = candidate;
+      } catch (error) {
+        if (error && error.message === "collision") continue;
+        throw error;
+      }
+    }
+    if (!id) throw new Error("id");
+    const url = new URL(location.href);
+    url.searchParams.set("room", id);
+    url.hash = "";
+    location.assign(url.pathname + "?" + url.searchParams.toString());
+  } catch (error) {
+    createBtn.disabled = false;
+    noticeEl.hidden = false;
+    noticeEl.textContent = "The private board could not open.";
+  }
+}
+
+async function claim(color) {
+  if (!inRoom || !roomId || !uid || expired) return;
+  const field = color === "w" ? "whiteUid" : "blackUid";
+  const other = color === "w" ? "blackUid" : "whiteUid";
+  claimRavenBtn.disabled = true;
+  claimMusicBtn.disabled = true;
+  try {
+    const { runTransaction } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    await runTransaction(database, async function (tx) {
+      const snap = await tx.get(roomRef);
+      if (!snap.exists()) throw new Error("missing");
+      const data = snap.data();
+      if (expiredData(data)) throw new Error("expired");
+      if (data[field]) throw new Error("taken");
+      if (data[other] === uid) throw new Error("seated");
+      const patch = {};
+      patch[field] = uid;
+      tx.update(roomRef, patch);
+    });
+  } catch (error) {
+    noticeEl.hidden = false;
+    noticeEl.textContent = error && error.message === "taken" ? "That chair is taken." : "The chair could not be taken.";
+  } finally {
+    claimRavenBtn.disabled = false;
+    claimMusicBtn.disabled = false;
+  }
+}
+
+async function copyLink() {
+  const url = new URL(location.href);
+  url.hash = "";
+  const text = url.toString();
+  let copied = false;
+  try {
+    const write = navigator.clipboard.writeText(text);
+    const timed = new Promise(function (_, reject) {
+      window.setTimeout(function () { reject(new Error("slow")); }, 700);
+    });
+    await Promise.race([write, timed]);
+    copied = true;
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch (err) {
+      copied = false;
+    }
+    area.remove();
+  }
+  copyBtn.textContent = copied ? "Link copied" : "Copy the address bar";
+  copyBtn.classList.toggle("is-copied", copied);
+  if (copyTimer) window.clearTimeout(copyTimer);
+  copyTimer = window.setTimeout(function () {
+    copyBtn.textContent = "Copy link";
+    copyBtn.classList.remove("is-copied");
+  }, 1600);
+}
 
 async function writeMove(expectedFen, next, reset) {
+  if (inRoom) return writeRoom(expectedFen, next, reset);
+  return writePublic(expectedFen, next, reset);
+}
+
+async function writePublic(expectedFen, next, reset) {
   const { runTransaction } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
   await runTransaction(database, async function (tx) {
     const snap = await tx.get(gameRef);
@@ -353,12 +632,40 @@ async function writeMove(expectedFen, next, reset) {
   });
 }
 
+async function writeRoom(expectedFen, next, reset) {
+  const { runTransaction } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+  await runTransaction(database, async function (tx) {
+    const snap = await tx.get(roomRef);
+    if (!snap.exists()) throw new Error("missing");
+    const data = snap.data();
+    if (expiredData(data)) throw new Error("expired");
+    if (!reset && data.fen !== expectedFen) throw new Error("fen");
+    if (!reset && data.gameOver) throw new Error("over");
+    if (reset && !data.gameOver) throw new Error("live");
+    const seat = data.turn === "w" ? data.whiteUid : data.blackUid;
+    if (!reset && seat !== uid) throw new Error("seat");
+    if (reset && data.whiteUid !== uid && data.blackUid !== uid) throw new Error("seat");
+    const prior = Array.isArray(data.moves) ? data.moves : [];
+    const added = next.moves[next.moves.length - 1];
+    tx.set(roomRef, {
+      fen: next.fen,
+      pgn: next.pgn,
+      moves: reset ? [] : prior.concat([added]),
+      turn: next.turn,
+      lastMoveAt: next.lastMoveAt,
+      gameOver: next.gameOver,
+      createdAt: data.createdAt,
+      expireAt: data.expireAt,
+      whiteUid: data.whiteUid,
+      blackUid: data.blackUid
+    });
+  });
+}
+
 async function connect() {
   if (!firebaseReady()) return false;
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
-  const { getFirestore, doc, onSnapshot, runTransaction } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-  const app = initializeApp(firebaseConfig);
-  database = getFirestore(app);
+  await ensureFirebase();
+  const { doc, onSnapshot, runTransaction } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
   gameRef = doc(database, "games", "current");
   onSnapshot(gameRef, function (snap) {
     noticeEl.hidden = true;
@@ -381,6 +688,80 @@ async function connect() {
   return true;
 }
 
+function applyRoomCopy() {
+  subEl.textContent = "A private board. The link is the invitation.";
+  blurbEl.textContent = "Two chairs. The Raven and The Music. Everyone else watches.";
+  footEl.textContent = "A private board · one day";
+  squaresEl.setAttribute("aria-label", "The private board");
+  copyBtn.hidden = false;
+}
+
+function showExpired() {
+  if (expired) return;
+  expired = true;
+  live = false;
+  if (clock) {
+    window.clearInterval(clock);
+    clock = 0;
+  }
+  view = initialRecord();
+  try {
+    chess.reset();
+  } catch (error) {}
+  currentFen = chess.fen();
+  selected = "";
+  pendingPromo = null;
+  paintBoard(null);
+  promoEl.hidden = true;
+  turnEl.textContent = "Closed";
+  turnEl.classList.add("is-result");
+  noticeEl.hidden = false;
+  noticeEl.textContent = "This room has expired";
+  passedEl.hidden = true;
+  newBtn.hidden = true;
+  seatsEl.hidden = true;
+  roleEl.hidden = true;
+  timeEl.hidden = true;
+  copyBtn.hidden = true;
+  createBtn.hidden = false;
+  subEl.textContent = "This room has expired.";
+  blurbEl.textContent = "Private rooms close a day after they open.";
+  movesEl.replaceChildren();
+  lastEl.textContent = "—";
+}
+
+function showPrivateClosed() {
+  live = false;
+  noticeEl.hidden = false;
+  noticeEl.textContent = "The private board could not open.";
+  newBtn.hidden = true;
+  seatsEl.hidden = true;
+}
+
+async function connectRoom() {
+  if (!firebaseReady() || !roomId) return false;
+  await signIn();
+  const { doc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+  roomRef = doc(database, "rooms", roomId);
+  applyRoomCopy();
+  startClock();
+  onSnapshot(roomRef, function (snap) {
+    if (!snap.exists() || expiredData(snap.data())) {
+      showExpired();
+      return;
+    }
+    noticeEl.hidden = true;
+    view = snap.data();
+    if (!Array.isArray(view.moves)) view.moves = [];
+    live = true;
+    applyRecord(view);
+  }, function () {
+    live = false;
+    showPrivateClosed();
+  });
+  return true;
+}
+
 function showOpening() {
   live = false;
   view = initialRecord();
@@ -393,6 +774,20 @@ function showOpening() {
 async function boot() {
   const response = await fetch("pieces.json");
   catalog = (await response.json()).pieces || {};
+  if (inRoom && !roomId) {
+    showExpired();
+    return;
+  }
+  if (inRoom) {
+    applyRoomCopy();
+    try {
+      live = await connectRoom();
+    } catch (error) {
+      live = false;
+    }
+    if (!live) showPrivateClosed();
+    return;
+  }
   showOpening();
   try {
     live = await connect();
@@ -403,4 +798,8 @@ async function boot() {
 }
 
 newBtn.addEventListener("click", resetGame);
+createBtn.addEventListener("click", createRoom);
+copyBtn.addEventListener("click", copyLink);
+claimRavenBtn.addEventListener("click", function () { claim("b"); });
+claimMusicBtn.addEventListener("click", function () { claim("w"); });
 boot();

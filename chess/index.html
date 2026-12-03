@@ -56,7 +56,7 @@
 
   <main class="gambit" id="content">
     <h1 class="gambit-title">The Raven's Gambit</h1>
-    <p class="gambit-sub">Make one move, then pass the quill to the next visitor.</p>
+    <p class="gambit-sub" id="gambit-sub">Make one move, then pass the quill to the next visitor.</p>
     <div class="gambit-stage">
       <div class="board-frame" id="board">
         <img class="board-skin" src="board/board-1024.webp" width="1024" height="1024" alt="">
@@ -67,12 +67,22 @@
         <h2 class="turn" id="turn">The Music to move</h2>
         <p class="notice" id="notice" hidden>The board is opening soon.</p>
         <p class="passed" id="passed" hidden>The quill is with the next visitor.</p>
+        <p class="room-role" id="room-role" hidden></p>
+        <p class="room-time" id="room-time" hidden></p>
+        <div class="seats" id="seats" hidden>
+          <button type="button" class="btn btn-ghost" id="claim-raven">Sit as The Raven</button>
+          <button type="button" class="btn btn-ghost" id="claim-music">Sit as The Music</button>
+        </div>
+        <div class="room-actions">
+          <button type="button" class="btn btn-ghost" id="create-room">Create room</button>
+          <button type="button" class="btn btn-ghost" id="copy-link" hidden>Copy link</button>
+        </div>
         <p class="last-label">Last move</p>
         <p class="last-move" id="last-move">—</p>
         <p class="list-label">The quill so far</p>
         <ol class="moves" id="moves"></ol>
         <div class="promo" id="promo" hidden></div>
-        <p class="blurb">A public game, without a clock. Make one move, then pass the quill to the next visitor.</p>
+        <p class="blurb" id="blurb">A public game, without a clock. Make one move, then pass the quill to the next visitor.</p>
         <p class="mates">If The Raven mates: Nevermore.<br>If The Music mates: Amor fati.</p>
         <div class="listen">
           <iframe
@@ -101,7 +111,7 @@
     </div>
     <footer class="gambit-foot">
       <a href="../index.html">Edgar Allan Music</a>
-      <span>A shared board · no timer</span>
+      <span id="foot-note">A shared board · no timer</span>
     </footer>
   </main>
   <script src="../js/logos.js"></script>
