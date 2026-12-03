@@ -252,7 +252,7 @@ function paintTime() {
   }
   const remain = stampMillis(view.expireAt) - Date.now();
   if (remain <= 0) {
-    showExpired();
+    showExpired(true);
     return;
   }
   timeEl.hidden = false;
@@ -477,7 +477,22 @@ function ensureFirebase() {
   return openingFirebase;
 }
 
-async function signIn() {
+let signingIn = null;
+
+function signIn() {
+  if (uid && auth) return Promise.resolve(uid);
+  if (!signingIn) {
+    signingIn = doSignIn().then(function (id) {
+      return id;
+    }, function (error) {
+      signingIn = null;
+      throw error;
+    });
+  }
+  return signingIn;
+}
+
+async function doSignIn() {
   const app = await ensureFirebase();
   const { getAuth, connectAuthEmulator, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
   if (!auth) {
@@ -487,6 +502,34 @@ async function signIn() {
   const cred = await signInAnonymously(auth);
   uid = cred.user.uid;
   return uid;
+}
+
+function discardExpiredRoom() {
+  if (!roomRef) return;
+  const ref = roomRef;
+  import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js").then(function (mod) {
+    return mod.deleteDoc(ref);
+  }).catch(function () {});
+}
+
+function sweepExpiredRooms() {
+  if (!firebaseReady()) return;
+  signIn().then(function () {
+    return import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js").then(function (mod) {
+      const expired = mod.query(
+        mod.collection(database, "rooms"),
+        mod.where("expireAt", "<", mod.Timestamp.now()),
+        mod.limit(20)
+      );
+      return mod.getDocs(expired).then(function (snap) {
+        const jobs = [];
+        snap.forEach(function (item) {
+          jobs.push(mod.deleteDoc(item.ref).catch(function () {}));
+        });
+        return Promise.all(jobs);
+      });
+    });
+  }).catch(function () {});
 }
 
 function randomId() {
@@ -696,7 +739,8 @@ function applyRoomCopy() {
   copyBtn.hidden = false;
 }
 
-function showExpired() {
+function showExpired(drop) {
+  if (drop) discardExpiredRoom();
   if (expired) return;
   expired = true;
   live = false;
@@ -747,7 +791,7 @@ async function connectRoom() {
   startClock();
   onSnapshot(roomRef, function (snap) {
     if (!snap.exists() || expiredData(snap.data())) {
-      showExpired();
+      showExpired(snap.exists());
       return;
     }
     noticeEl.hidden = true;
@@ -772,6 +816,7 @@ function showOpening() {
 }
 
 async function boot() {
+  sweepExpiredRooms();
   const response = await fetch("pieces.json");
   catalog = (await response.json()).pieces || {};
   if (inRoom && !roomId) {

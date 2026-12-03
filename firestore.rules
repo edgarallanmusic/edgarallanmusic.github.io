@@ -155,6 +155,8 @@ service cloud.firestore {
           || (seatedToMove() && oneMove())
           || roomReset()
         );
+      allow delete: if request.auth != null
+        && resource.data.expireAt < request.time;
     }
   }
 }
