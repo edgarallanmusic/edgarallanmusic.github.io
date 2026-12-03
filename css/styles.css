@@ -172,6 +172,18 @@ a:hover {
   background: #6E1F24;
   border-bottom: 0;
   color: #F8ECDB;
+  transform: translateY(0);
+  transition: transform 0.28s ease;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .brand {
