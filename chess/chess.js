@@ -299,7 +299,7 @@ function paintBoard(last) {
           return path ? path + " " + size + "w" : "";
         }).filter(Boolean).join(", ");
         if (set) img.srcset = set;
-        img.sizes = "(max-width: 899px) 12vw, 88px";
+        img.sizes = "(max-width: 899px) 12vw, 140px";
         button.appendChild(img);
         const line = quoteText(entry);
         if (line) button.dataset.quote = line;
