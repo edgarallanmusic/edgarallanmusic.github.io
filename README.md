@@ -98,22 +98,15 @@ The shared board is [chess/](chess/). One public game, no clock. A visitor makes
 
 The public document is `games/current` (`fen`, `pgn`, `moves`, `turn`, `lastMoveAt`, `gameOver`). The first visitor creates it. Moves are written in a transaction that refuses a stale position. A Spotify playlist sits beside the board.
 
-**Private rooms.** Create room writes `rooms/{id}` and opens `/chess/?room={id}`. The first visitor sits as The Raven or The Music. The second visitor takes the other chair. Later visitors watch. Only the seated player whose turn it is can write a move. Each room stores `createdAt`, `expireAt` (a day later), `whiteUid`, and `blackUid`. The page shows the time remaining. When that time has passed, or the document is already gone, the page says that the room has expired.
+**Private rooms.** Create room writes `rooms/{id}` and opens `/chess/?room={id}`. The first visitor sits as The Raven or The Music. The second visitor takes the other chair. Later visitors watch. Only the seated player whose turn it is can write a move. Each room stores `createdAt`, `expireAt` (a day later), `whiteUid`, and `blackUid`. The page shows the time remaining. When that time has passed, or the document is already gone, the page says that the room has expired and deletes that room. Every visit also deletes up to 20 other rooms whose `expireAt` has passed. A signed-in visitor may delete a room only after that time. Anonymous sign-in is enabled.
 
-These three steps are still done by hand before a live room can open:
+Publish the rules when they change:
 
-1. Enable Anonymous sign-in: [Authentication → Sign-in method → Anonymous](https://console.firebase.google.com/project/edgarallanmusic-b571d/authentication/providers).
-2. Publish the rules, which keep the public game and add rooms:
+```bash
+npx firebase-tools deploy --only firestore:rules --project edgarallanmusic-b571d
+```
 
-   ```bash
-   npx firebase-tools deploy --only firestore:rules --project edgarallanmusic-b571d
-   ```
-
-3. Let Firestore delete each room when `expireAt` passes. In the console: Firestore → Time-to-live → collection group `rooms`, field `expireAt`. Or:
-
-   ```bash
-   gcloud firestore fields ttls update expireAt --collection-group=rooms --enable-ttl --project=edgarallanmusic-b571d
-   ```
+The expiry query filters on `expireAt` alone, so Firestore uses its automatic single-field index. No composite index needs to be deployed.
 
 ## GitHub Pages
 
