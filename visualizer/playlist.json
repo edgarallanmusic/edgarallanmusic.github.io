@@ -2,6 +2,78 @@
   "_note": "tracks play newest album first, then the next. Each item is {album, title, src}. src is relative to visualizer/. Optional released is YYYY-MM-DD when the day is confirmed. EcceH.text (Revalued) uses side-a-16x9.jpg for Side A (tracks 1-3) and side-b-16x9.jpg for Side B (tracks 4-5) while a track plays. Optional lyrics is a path relative to visualizer/, matching the audio name.",
   "tracks": [
     {
+      "album": "Good&Evil (Reversed)",
+      "title": "Truth Is a Woman",
+      "src": "audio/good-evil-reversed/01-truth-is-a-woman.mp3",
+      "lyrics": "lyrics/good-evil-reversed/01-truth-is-a-woman.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "Philosophers in Chains",
+      "src": "audio/good-evil-reversed/02-philosophers-in-chains.mp3",
+      "lyrics": "lyrics/good-evil-reversed/02-philosophers-in-chains.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "The Mask",
+      "src": "audio/good-evil-reversed/03-the-mask.mp3",
+      "lyrics": "lyrics/good-evil-reversed/03-the-mask.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "Abyss (Prelude)",
+      "src": "audio/good-evil-reversed/04-abyss.mp3",
+      "lyrics": "lyrics/good-evil-reversed/04-abyss.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "Herd Animal",
+      "src": "audio/good-evil-reversed/05-herd-animal.mp3",
+      "lyrics": "lyrics/good-evil-reversed/05-herd-animal.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "Overture",
+      "src": "audio/good-evil-reversed/06-overture.mp3",
+      "lyrics": "lyrics/good-evil-reversed/06-overture.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "Beyond Good & Evil",
+      "src": "audio/good-evil-reversed/07-beyond-good-and-evil.mp3",
+      "lyrics": "lyrics/good-evil-reversed/07-beyond-good-and-evil.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
+      "album": "Good&Evil (Reversed)",
+      "title": "What Is Noble?",
+      "src": "audio/good-evil-reversed/08-what-is-noble.mp3",
+      "lyrics": "lyrics/good-evil-reversed/08-what-is-noble.lrc",
+      "art": "assets/good-evil-reversed/side-a-16x9.jpg",
+      "cover": "assets/good-evil-reversed/cover-1200.jpg",
+      "released": "2026-12-12"
+    },
+    {
       "album": "EcceH.text (Revalued)",
       "title": "Becoming the Flame",
       "src": "audio/ecceh-revalued/01-becoming-the-flame.mp3",

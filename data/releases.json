@@ -1,10 +1,10 @@
 {
   "_note": "This file drives the discography and the podcast block. Copy a release object to add a record. Spotify links must be real https://open.spotify.com URLs you have opened and confirmed. Never invent an ID. Listening buttons and players on the site are generated from this file alone. When a release date is confirmed, released is YYYY-MM-DD and the shelf sorts newest first. A missing released means the day is not confirmed.",
   "featured": {
-    "releaseId": "ecceh-revalued",
-    "spotifyId": "ecceh-revalued",
+    "releaseId": "good-evil-reversed",
+    "spotifyId": "good-evil-reversed",
     "kicker": "Latest on the stand",
-    "text": "Nietzsche’s Ecce Homo, and how one becomes what one is. Five tracks, from Becoming the Flame to Dynamite."
+    "text": "Nietzsche’s Beyond Good and Evil, turned inside out. Eight tracks, from Truth Is a Woman to What Is Noble?"
   },
   "podcast": {
     "title": "Music.txt",
@@ -27,6 +27,27 @@
     ]
   },
   "releases": [
+    {
+      "id": "good-evil-reversed",
+      "title": "Good&Evil (Reversed)",
+      "format": "album",
+      "year": 2026,
+      "work": "Beyond Good and Evil",
+      "author": "Friedrich Nietzsche",
+      "genre": null,
+      "summary": "Nietzsche’s Beyond Good and Evil, turned inside out. Eight tracks, from Truth Is a Woman to What Is Noble?",
+      "cover": "visualizer/assets/good-evil-reversed/cover-1200.jpg",
+      "spotify": [
+        {
+          "id": "good-and-evil",
+          "title": "Good&Evil",
+          "url": "https://open.spotify.com/album/3cMvh3P2fvxmRhcy9TPOfB",
+          "role": "edition",
+          "note": "Earlier pressing"
+        }
+      ],
+      "released": "2026-12-12"
+    },
     {
       "id": "ecceh-revalued",
       "title": "EcceH.text (Revalued)",
@@ -243,24 +264,6 @@
           "id": "white-nights",
           "title": "White nights",
           "url": "https://open.spotify.com/album/0aQF6cDhmer4C6sMgY3SXg",
-          "role": "primary"
-        }
-      ]
-    },
-    {
-      "id": "good-and-evil",
-      "title": "Good&Evil",
-      "format": "single",
-      "year": 2026,
-      "work": "Beyond Good and Evil",
-      "author": "Friedrich Nietzsche",
-      "genre": null,
-      "summary": "Past the old gate marked good and evil. A song that keeps walking after the comfortable verdict.",
-      "spotify": [
-        {
-          "id": "good-and-evil",
-          "title": "Good&Evil",
-          "url": "https://open.spotify.com/album/3cMvh3P2fvxmRhcy9TPOfB",
           "role": "primary"
         }
       ]

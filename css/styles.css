@@ -1130,6 +1130,10 @@ h2::after {
     padding: 1.4rem 1.4rem 1.4rem 1.7rem;
   }
 
+  .featured.is-stand {
+    grid-template-columns: minmax(0, 42rem);
+  }
+
   .podcast-layout {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: start;

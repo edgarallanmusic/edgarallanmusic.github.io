@@ -17,9 +17,10 @@
         var primary = null;
         for (var i = 0; i < links.length; i++) {
           var item = links[i];
-          if (!item || !item.url || item.url.indexOf("https://open.spotify.com/") !== 0) continue;
-          if (!primary || item.role === "primary") primary = item;
-          if (item.role === "primary") break;
+          if (!item || item.role !== "primary") continue;
+          if (!item.url || item.url.indexOf("https://open.spotify.com/") !== 0) continue;
+          primary = item;
+          break;
         }
         if (!primary) return;
         var link = document.createElement("a");
