@@ -123,6 +123,7 @@
       "title": "The face that never sleeps - Rectified",
       "src": "audio/1984s-text-rectified/01-the-face-that-never-sleeps-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/01-the-face-that-never-sleeps-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
@@ -130,6 +131,7 @@
       "title": "Two minutes hate - Rectified",
       "src": "audio/1984s-text-rectified/02-two-minutes-hate-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/02-two-minutes-hate-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
@@ -137,6 +139,7 @@
       "title": "The invisible hand - Rectified",
       "src": "audio/1984s-text-rectified/03-the-invisible-hand-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/03-the-invisible-hand-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
@@ -144,6 +147,7 @@
       "title": "Secret room - Rectified",
       "src": "audio/1984s-text-rectified/04-secret-room-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/04-secret-room-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
@@ -151,6 +155,7 @@
       "title": "Clothes off the lie - Rectified",
       "src": "audio/1984s-text-rectified/05-clothes-off-the-lie-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/05-clothes-off-the-lie-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
@@ -158,6 +163,7 @@
       "title": "Room 101 I.L.B.B - Rectified",
       "src": "audio/1984s-text-rectified/06-room-101-ilbb-rectified.mp3",
       "lyrics": "lyrics/1984s-text-rectified/06-room-101-ilbb-rectified.lrc",
+      "art": "assets/1984s-text-rectified/side-a-16x9.jpg",
       "released": "2026-11-12"
     },
     {
