@@ -90,17 +90,28 @@
   function renderFeatured(data) {
     if (!featuredRoot || !data.featured) return;
     var release = findRelease(data, data.featured.releaseId);
-    var link = release && findSpotify(release, data.featured.spotifyId);
-    if (!release || !link || !link.url) return;
-    var copy = el("div", {}, [
+    if (!release) return;
+    var link = findSpotify(release, data.featured.spotifyId);
+    var url = link && safeHttps(link.url);
+    var title = (link && link.title) || release.title;
+    var copyChildren = [
       el("p", { class: "kicker", text: data.featured.kicker || "On the stand" }),
-      el("h3", { text: link.title || release.title }),
+      el("h3", { text: title }),
       el("p", { text: data.featured.text || release.summary || "" })
-    ]);
-    var frame = spotifyEmbed(link.url, link.title || release.title, false);
+    ];
+    if (!url && release.format === "album") {
+      copyChildren.push(el("div", { class: "actions" }, [
+        el("a", { class: "btn btn-ghost", href: "visualizer/", text: "Open the visualizer" })
+      ]));
+    }
+    var copy = el("div", {}, copyChildren);
     var player = el("div", { class: "embed-panel" });
+    var frame = url ? spotifyEmbed(url, title, false) : null;
     if (frame) player.appendChild(frame);
-    featuredRoot.appendChild(el("div", { class: "featured" }, [copy, player]));
+    var parts = [copy];
+    if (player.childNodes.length) parts.push(player);
+    var block = el("div", { class: player.childNodes.length ? "featured" : "featured is-stand" }, parts);
+    featuredRoot.appendChild(block);
   }
 
   function renderCatalog(data) {
@@ -179,8 +190,8 @@
 
     var links = Array.isArray(release.spotify) ? release.spotify : [];
     var playable = links.filter(function (item) { return safeHttps(item.url); });
-    var primary = playable.find(function (item) { return item.role === "primary"; }) || playable[0];
-    var editions = playable.filter(function (item) { return item !== primary; });
+    var primary = playable.find(function (item) { return item.role === "primary"; }) || null;
+    var editions = playable.filter(function (item) { return item.role !== "primary"; });
     if (editions.length) {
       var editionList = el("ul", { class: "editions" });
       editions.forEach(function (item) {
@@ -201,14 +212,16 @@
       ]));
     }
 
-    if (primary) {
+    if (primary || release.format === "album") {
       var actions = el("div", { class: "actions" });
-      actions.appendChild(externalLink(
-        primary.url,
-        "Listen on Spotify",
-        "btn btn-amber",
-        "Listen to " + (primary.title || release.title) + " on Spotify"
-      ));
+      if (primary) {
+        actions.appendChild(externalLink(
+          primary.url,
+          "Listen on Spotify",
+          "btn btn-amber",
+          "Listen to " + (primary.title || release.title) + " on Spotify"
+        ));
+      }
       if (release.format === "album") {
         actions.appendChild(el("a", {
           class: "btn btn-ghost",
@@ -216,6 +229,12 @@
           text: "Open the visualizer"
         }));
       }
+      if (!primary) {
+        body.push(actions);
+      }
+    }
+
+    if (primary) {
       var panelId = "player-" + (release.id || primary.id || "release");
       var panel = el("div", { class: "embed-panel", id: panelId });
       panel.hidden = true;
