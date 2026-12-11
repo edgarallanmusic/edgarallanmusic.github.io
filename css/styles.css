@@ -305,6 +305,75 @@ a:hover {
   color: var(--amber-hot);
 }
 
+.listen-menu {
+  position: relative;
+}
+
+.listen-menu summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.15rem;
+  color: #F8ECDB;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.listen-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.listen-menu summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.listen-menu[open] summary {
+  color: var(--amber-hot);
+}
+
+.listen-panel {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 0.15rem 0.15rem 0.55rem;
+}
+
+.listen-album,
+.listen-song {
+  display: block;
+  text-decoration: none;
+}
+
+.listen-album {
+  margin-top: 0.55rem;
+  color: #e8a84a;
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+
+.listen-song {
+  padding: 0.18rem 0 0.18rem 0.7rem;
+  color: rgba(248, 236, 219, 0.86);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+}
+
+.listen-album:hover,
+.listen-album:focus-visible,
+.listen-song:hover,
+.listen-song:focus-visible {
+  color: var(--amber-hot);
+}
+
 .hero-frame {
   position: relative;
   overflow: hidden;
@@ -1104,6 +1173,24 @@ h2::after {
     min-height: 0;
     padding: 0.2rem 0;
     font-size: 1.25rem;
+  }
+
+  .listen-menu summary {
+    min-height: 0;
+    padding: 0.2rem 0;
+    font-size: 1.25rem;
+  }
+
+  .listen-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.55rem);
+    z-index: 30;
+    width: 18.5rem;
+    padding: 0.35rem 0.85rem 0.85rem;
+    background: #100c0c;
+    border: 1px solid rgba(232, 168, 74, 0.4);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   }
 
   .hero {

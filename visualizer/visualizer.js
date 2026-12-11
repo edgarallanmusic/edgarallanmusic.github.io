@@ -126,6 +126,7 @@
 
   const playlist = [];
   let trackIndex = 0;
+  let showTrackArt = false;
   let assignedSrc = "";
   let listOpen = false;
   let volume = 1;
@@ -478,7 +479,7 @@
       return null;
     }
     function stageImage() {
-      const photo = running ? loadedArt(currentItem()) : null;
+      const photo = (running || showTrackArt) ? loadedArt(currentItem()) : null;
       const img = photo || bannerImg;
       window.__eamArt = photo ? currentItem().art : "";
       return img;
@@ -1059,13 +1060,54 @@
     playBtn.textContent = on ? "Pause" : "Play";
     playBtn.setAttribute("aria-pressed", on ? "true" : "false");
     playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
-    showNow(on);
+    showNow(on || showTrackArt);
+  }
+
+  function trackKey(item) {
+    var src = item && item.src || "";
+    var match = src.match(/audio\/([^/]+)\/([^/?#]+)\.mp3$/i);
+    if (!match) return "";
+    return match[1] + "/" + match[2];
+  }
+
+  function albumKey(item) {
+    var src = item && item.src || "";
+    var match = src.match(/audio\/([^/]+)\//i);
+    return match ? match[1] : "";
+  }
+
+  function writeTrackUrl(item) {
+    var key = trackKey(item);
+    if (!key || (item && item.preview)) return;
+    var next = "?track=" + encodeURIComponent(key);
+    var hash = location.hash === "#previews" ? "#previews" : "";
+    if (location.search === next && location.hash === hash) return;
+    history.replaceState(null, "", location.pathname + next + hash);
   }
 
   function cue(index) {
     if (!playlist.length) return;
     trackIndex = (index % playlist.length + playlist.length) % playlist.length;
     highlightCurrent();
+  }
+
+  function prepareTrack() {
+    var item = currentItem();
+    if (!item) return;
+    ensureAudio();
+    if (assignedSrc !== item.src) {
+      audioEl.src = item.src;
+      assignedSrc = item.src;
+    }
+    loadLyrics(item);
+    writeTrackUrl(item);
+    if (!running) showNow(true);
+  }
+
+  function openTrack(index) {
+    showTrackArt = true;
+    cue(index);
+    prepareTrack();
   }
 
   function playCurrent() {
@@ -1076,6 +1118,7 @@
       audioEl.src = item.src;
       assignedSrc = item.src;
     }
+    writeTrackUrl(item);
     audioEl.play().then(function () {
       running = true;
       setPlayingUI(true);
@@ -1088,7 +1131,7 @@
 
   function step(delta) {
     if (!playlist.length) return;
-    cue(trackIndex + delta);
+    openTrack(trackIndex + delta);
     if (running) playCurrent();
   }
 
@@ -1254,14 +1297,15 @@
   function paintLyrics(idx) {
     if (!lyricsBox) return;
     var text = lyricsOn ? lineText(idx) : "";
-    if (!text) {
+    var ahead = lyricsOn && idx < 0 ? lineText(0) : lineText(idx + 1);
+    if (!text && !ahead) {
       if (!lyricsBox.hidden) lyricsBox.hidden = true;
       return;
     }
     var lines = lyricsBox.querySelectorAll(".lyric-line");
     fillLine(lines[0], lineText(idx - 1), false);
     fillLine(lines[1], text, true);
-    fillLine(lines[2], lineText(idx + 1), false);
+    fillLine(lines[2], ahead, false);
     lyricsBox.hidden = false;
   }
 
@@ -1345,7 +1389,7 @@
         btn.appendChild(kind);
       }
       btn.addEventListener("click", function () {
-        cue(row.index);
+        openTrack(row.index);
         playCurrent();
       });
       group.appendChild(btn);
@@ -1517,7 +1561,7 @@
   audioEl.addEventListener("seeked", syncLyrics);
   audioEl.addEventListener("ended", function () {
     if (!playlist.length) return;
-    cue(trackIndex + 1);
+    openTrack(trackIndex + 1);
     playCurrent();
   });
 
@@ -1591,9 +1635,31 @@
         return;
       }
       setPlayVisible(true);
+      var picked = trackFromQuery();
+      if (picked >= 0) showTrackArt = true;
       setPlayingUI(false);
-      cue(0);
+      cue(picked >= 0 ? picked : 0);
+      if (picked >= 0) prepareTrack();
       renderTracklist();
       if (location.hash === "#previews") setListOpen(true);
     });
+
+  function trackFromQuery() {
+    var params = new URLSearchParams(location.search);
+    var track = params.get("track") || "";
+    var album = params.get("album") || "";
+    var i;
+    if (track) {
+      for (i = 0; i < playlist.length; i++) {
+        if (!playlist[i].preview && trackKey(playlist[i]) === track) return i;
+      }
+    }
+    if (album) {
+      for (i = 0; i < playlist.length; i++) {
+        if (!playlist[i].preview && albumKey(playlist[i]) === album) return i;
+      }
+    }
+    if (track || album) return 0;
+    return -1;
+  }
 })();
