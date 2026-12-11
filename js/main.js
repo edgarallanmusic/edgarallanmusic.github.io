@@ -13,7 +13,8 @@
     var scrollFrame = 0;
 
     function menuOpen() {
-      return !!(nav && nav.classList.contains("is-open"));
+      var listen = document.querySelector(".listen-menu");
+      return !!((nav && nav.classList.contains("is-open")) || (listen && listen.open));
     }
 
     function revealHeader() {
@@ -50,13 +51,13 @@
       if (label) label.textContent = open ? "Close menu" : "Open menu";
       if (open && header) header.classList.remove("is-hidden");
     });
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-        var label = navToggle.querySelector(".sr-only");
-        if (label) label.textContent = "Open menu";
-      });
+    nav.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest("a") : null;
+      if (!link || !nav.contains(link)) return;
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      var label = navToggle.querySelector(".sr-only");
+      if (label) label.textContent = "Open menu";
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {
@@ -65,6 +66,86 @@
         navToggle.focus();
       }
     });
+  }
+
+  if (nav) installListenMenu(nav);
+
+  function vizPrefix() {
+    var path = location.pathname || "";
+    if (path.indexOf("/chess/") !== -1 || path.indexOf("/licensing/") !== -1) return "../";
+    return "";
+  }
+
+  function albumRoute(title) {
+    var slug = {
+      "Good&Evil (Reversed)": "good-evil-reversed",
+      "EcceH.text (Revalued)": "ecceh-revalued",
+      "1984s.text (Rectified)": "1984s-text-rectified",
+      "Sidd-hartha.text (Reawakened)": "sidd-hartha-text-reawakened",
+      "You Kan't (Reconditioned)": "you-kant-reconditioned"
+    }[title || ""];
+    var base = vizPrefix() + "visualizer/";
+    if (!slug) return base;
+    return base + "?album=" + encodeURIComponent(slug);
+  }
+
+  function trackRoute(src) {
+    var match = String(src || "").match(/audio\/([^/]+)\/([^/?#]+)\.mp3$/i);
+    if (!match) return vizPrefix() + "visualizer/";
+    return vizPrefix() + "visualizer/?track=" + encodeURIComponent(match[1] + "/" + match[2]);
+  }
+
+  function installListenMenu(navEl) {
+    var vizLink = navEl.querySelector('a[href$="visualizer/"]');
+    if (!vizLink || navEl.querySelector(".listen-menu")) return;
+    var details = document.createElement("details");
+    details.className = "listen-menu";
+    var summary = document.createElement("summary");
+    summary.textContent = "Listen";
+    details.appendChild(summary);
+    var panel = document.createElement("div");
+    panel.className = "listen-panel";
+    details.appendChild(panel);
+    vizLink.insertAdjacentElement("afterend", details);
+    details.addEventListener("toggle", function () {
+      if (details.open && header) header.classList.remove("is-hidden");
+    });
+    fetch(vizPrefix() + "visualizer/playlist.json")
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        var tracks = data && Array.isArray(data.tracks) ? data.tracks : [];
+        var groups = [];
+        tracks.forEach(function (item) {
+          if (!item || !item.album || !item.src) return;
+          var found = null;
+          for (var i = 0; i < groups.length; i++) {
+            if (groups[i].album === item.album) found = groups[i];
+          }
+          if (!found) {
+            found = { album: item.album, items: [] };
+            groups.push(found);
+          }
+          found.items.push(item);
+        });
+        groups.forEach(function (group) {
+          var block = document.createElement("div");
+          block.className = "listen-album-block";
+          var albumLink = document.createElement("a");
+          albumLink.className = "listen-album";
+          albumLink.href = albumRoute(group.album);
+          albumLink.textContent = group.album;
+          block.appendChild(albumLink);
+          group.items.forEach(function (item) {
+            var song = document.createElement("a");
+            song.className = "listen-song";
+            song.href = trackRoute(item.src);
+            song.textContent = item.title || "Track";
+            block.appendChild(song);
+          });
+          panel.appendChild(block);
+        });
+      })
+      .catch(function () {});
   }
 
   if (!catalogRoot) return;
@@ -101,7 +182,7 @@
     ];
     if (!url && release.format === "album") {
       copyChildren.push(el("div", { class: "actions" }, [
-        el("a", { class: "btn btn-ghost", href: "visualizer/", text: "Open the visualizer" })
+        el("a", { class: "btn btn-ghost", href: albumRoute(release.title), text: "Open the visualizer" })
       ]));
     }
     var copy = el("div", {}, copyChildren);
@@ -225,7 +306,7 @@
       if (release.format === "album") {
         actions.appendChild(el("a", {
           class: "btn btn-ghost",
-          href: "visualizer/",
+          href: albumRoute(release.title),
           text: "Open the visualizer"
         }));
       }
