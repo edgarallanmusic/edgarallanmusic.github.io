@@ -39,6 +39,12 @@
       "cover": "visualizer/assets/good-evil-reversed/cover-1200.jpg",
       "spotify": [
         {
+          "id": "good-evil-reversed",
+          "title": "Good&Evil (Reversed)",
+          "url": "https://open.spotify.com/album/310xxsR0TYB5KYn17hBsyV",
+          "role": "primary"
+        },
+        {
           "id": "good-and-evil",
           "title": "Good&Evil",
           "url": "https://open.spotify.com/album/3cMvh3P2fvxmRhcy9TPOfB",
