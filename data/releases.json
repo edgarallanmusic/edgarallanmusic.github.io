@@ -1,10 +1,10 @@
 {
   "_note": "This file drives the discography and the podcast block. Copy a release object to add a record. Spotify links must be real https://open.spotify.com URLs you have opened and confirmed. Never invent an ID. Listening buttons and players on the site are generated from this file alone. When a release date is confirmed, released is YYYY-MM-DD and the shelf sorts newest first. A missing released means the day is not confirmed.",
   "featured": {
-    "releaseId": "good-evil-reversed",
-    "spotifyId": "good-evil-reversed",
+    "releaseId": "white-nights-redreamed",
+    "spotifyId": "white-nights-redreamed",
     "kicker": "Latest on the stand",
-    "text": "Nietzsche’s Beyond Good and Evil, turned inside out. Eight tracks, from Truth Is a Woman to What Is Noble?"
+    "text": "Dostoevsky’s White Nights, dreamed again. Five tracks, from White nights dreamer to A whole moment."
   },
   "podcast": {
     "title": "Music.txt",
@@ -27,6 +27,33 @@
     ]
   },
   "releases": [
+    {
+      "id": "white-nights-redreamed",
+      "title": "White nights (Redreamed)",
+      "format": "album",
+      "year": 2026,
+      "work": "White Nights",
+      "author": "Fyodor Dostoevsky",
+      "genre": null,
+      "summary": "Dostoevsky’s White Nights, dreamed again. Five tracks, from White nights dreamer to A whole moment.",
+      "cover": "visualizer/assets/white-nights-redreamed/cover-1200.jpg",
+      "spotify": [
+        {
+          "id": "white-nights-redreamed",
+          "title": "White nights (Redreamed)",
+          "url": "https://open.spotify.com/album/33zjuPADm6v2vGuIIhBETl",
+          "role": "primary"
+        },
+        {
+          "id": "white-nights",
+          "title": "White nights",
+          "url": "https://open.spotify.com/album/0aQF6cDhmer4C6sMgY3SXg",
+          "role": "edition",
+          "note": "Earlier pressing"
+        }
+      ],
+      "released": "2026-12-19"
+    },
     {
       "id": "good-evil-reversed",
       "title": "Good&Evil (Reversed)",
@@ -252,24 +279,6 @@
           "id": "the-route",
           "title": "The route",
           "url": "https://open.spotify.com/album/5Ee45cfxkQxhrvMqVIn17s",
-          "role": "primary"
-        }
-      ]
-    },
-    {
-      "id": "white-nights",
-      "title": "White nights",
-      "format": "single",
-      "year": 2026,
-      "work": "White Nights",
-      "author": "Fyodor Dostoevsky",
-      "genre": null,
-      "summary": "Four bright nights and a dream of being known. A stranger in Petersburg tells his heart to another stranger.",
-      "spotify": [
-        {
-          "id": "white-nights",
-          "title": "White nights",
-          "url": "https://open.spotify.com/album/0aQF6cDhmer4C6sMgY3SXg",
           "role": "primary"
         }
       ]

@@ -2,6 +2,51 @@
   "_note": "tracks play newest album first, then the next. Each item is {album, title, src}. src is relative to visualizer/. Optional released is YYYY-MM-DD when the day is confirmed. EcceH.text (Revalued) uses side-a-16x9.jpg for Side A (tracks 1-3) and side-b-16x9.jpg for Side B (tracks 4-5) while a track plays. Optional lyrics is a path relative to visualizer/, matching the audio name.",
   "tracks": [
     {
+      "album": "White nights (Redreamed)",
+      "title": "White nights dreamer - Redreamed",
+      "src": "audio/white-nights-redreamed/01-white-nights-dreamer-redreamed.mp3",
+      "lyrics": "lyrics/white-nights-redreamed/01-white-nights-dreamer-redreamed.lrc",
+      "art": "assets/white-nights-redreamed/side-a-16x9.jpg",
+      "cover": "assets/white-nights-redreamed/cover-1200.jpg",
+      "released": "2026-12-19"
+    },
+    {
+      "album": "White nights (Redreamed)",
+      "title": "Nástenka's tears - Redreamed",
+      "src": "audio/white-nights-redreamed/02-nastenkas-tears-redreamed.mp3",
+      "lyrics": "lyrics/white-nights-redreamed/02-nastenkas-tears-redreamed.lrc",
+      "art": "assets/white-nights-redreamed/side-a-16x9.jpg",
+      "cover": "assets/white-nights-redreamed/cover-1200.jpg",
+      "released": "2026-12-19"
+    },
+    {
+      "album": "White nights (Redreamed)",
+      "title": "Until tomorrow - Redreamed",
+      "src": "audio/white-nights-redreamed/03-until-tomorrow-redreamed.mp3",
+      "lyrics": "lyrics/white-nights-redreamed/03-until-tomorrow-redreamed.lrc",
+      "art": "assets/white-nights-redreamed/side-a-16x9.jpg",
+      "cover": "assets/white-nights-redreamed/cover-1200.jpg",
+      "released": "2026-12-19"
+    },
+    {
+      "album": "White nights (Redreamed)",
+      "title": "The lodger",
+      "src": "audio/white-nights-redreamed/04-the-lodger.mp3",
+      "lyrics": "lyrics/white-nights-redreamed/04-the-lodger.lrc",
+      "art": "assets/white-nights-redreamed/side-a-16x9.jpg",
+      "cover": "assets/white-nights-redreamed/cover-1200.jpg",
+      "released": "2026-12-19"
+    },
+    {
+      "album": "White nights (Redreamed)",
+      "title": "A whole moment",
+      "src": "audio/white-nights-redreamed/05-a-whole-moment.mp3",
+      "lyrics": "lyrics/white-nights-redreamed/05-a-whole-moment.lrc",
+      "art": "assets/white-nights-redreamed/side-a-16x9.jpg",
+      "cover": "assets/white-nights-redreamed/cover-1200.jpg",
+      "released": "2026-12-19"
+    },
+    {
       "album": "Good&Evil (Reversed)",
       "title": "Truth Is a Woman",
       "src": "audio/good-evil-reversed/01-truth-is-a-woman.mp3",

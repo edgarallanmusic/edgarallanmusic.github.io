@@ -78,6 +78,7 @@
 
   function albumRoute(title) {
     var slug = {
+      "White nights (Redreamed)": "white-nights-redreamed",
       "Good&Evil (Reversed)": "good-evil-reversed",
       "EcceH.text (Revalued)": "ecceh-revalued",
       "1984s.text (Rectified)": "1984s-text-rectified",
