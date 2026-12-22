@@ -191,25 +191,6 @@
       "coverWide": true
     },
     {
-      "id": "the-double",
-      "title": "The doubleFD.text",
-      "format": "ep",
-      "year": 2026,
-      "work": "The Double",
-      "author": "Fyodor Dostoevsky",
-      "genre": null,
-      "summary": "A man meets the other man who wears his face. The laugh in the doorway that is his, and is not.",
-      "spotify": [
-        {
-          "id": "the-double",
-          "title": "The doubleFD.text",
-          "url": "https://open.spotify.com/album/3Z0ndsM9ZmYYWl7pSj4hp5",
-          "role": "primary"
-        }
-      ],
-      "released": "2026-04-24"
-    },
-    {
       "id": "purgatorio",
       "title": "PurgatorioDD.text",
       "format": "ep",
