@@ -28,6 +28,19 @@
   },
   "releases": [
     {
+      "id": "war-and-peace",
+      "title": "War & Peace",
+      "format": "album",
+      "year": 2026,
+      "work": "War and Peace",
+      "author": "Leo Tolstoy",
+      "genre": null,
+      "summary": "Tolstoy's War and Peace, from the sky over Austerlitz to Moscow burning. Eight tracks, from Mir to Freedom and necessity.",
+      "cover": "visualizer/assets/war-and-peace/cover-1200.jpg",
+      "spotify": [],
+      "released": "2026-12-27"
+    },
+    {
       "id": "white-nights-redreamed",
       "title": "White nights (Redreamed)",
       "format": "album",
