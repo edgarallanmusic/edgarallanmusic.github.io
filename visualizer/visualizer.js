@@ -19,6 +19,16 @@
   const trackBody = document.getElementById("tracklist-body");
   const controls = document.getElementById("controls");
   const audioEl = document.getElementById("track");
+  const timelineEl = document.getElementById("timeline");
+  const seekEl = document.getElementById("tl-seek");
+  const waveCanvas = document.getElementById("tl-wave");
+  const playheadEl = document.getElementById("tl-playhead");
+  const hoverEl = document.getElementById("tl-hover");
+  const tipEl = document.getElementById("tl-tip");
+  const tipTimeEl = document.getElementById("tl-tip-time");
+  const tipLineEl = document.getElementById("tl-tip-line");
+  const elapsedEl = document.getElementById("tl-elapsed");
+  const totalEl = document.getElementById("tl-total");
 
   const PALETTES = {
     eam: {
@@ -133,6 +143,7 @@
   let muted = false;
   let lastNonZero = 1;
   let hideTimer = 0;
+  let timelineHold = false;
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -959,6 +970,7 @@
     window.__eamFrames = drawnFrames;
     window.__eamQuality = quality;
     syncLyrics();
+    paintTimeline();
     noteWork(performance.now() - work0);
   }
 
@@ -1003,6 +1015,7 @@
       btn.hidden = !show;
       btn.disabled = !show;
     });
+    if (timelineEl) timelineEl.hidden = !show;
   }
 
   function readVolume() {
@@ -1100,7 +1113,9 @@
       assignedSrc = item.src;
     }
     loadLyrics(item);
+    loadPeaks(item);
     writeTrackUrl(item);
+    paintTimeline();
     if (!running) showNow(true);
   }
 
@@ -1169,11 +1184,371 @@
     document.documentElement.classList.toggle("cursor-hidden", !!(document.fullscreenElement && idle));
   }
 
+  var peaksCache = {};
+  var peaksPending = {};
+  var activePeaks = null;
+  var remainMode = false;
+  var pendingSeek = null;
+  var dragSeek = false;
+  var hoverTime = null;
+  var lastWaveKey = "";
+
+  try {
+    remainMode = localStorage.getItem("eam-visualizer-remain") === "1";
+  } catch (e) {}
+
+  function formatStamp(seconds) {
+    var t = Math.max(0, Math.floor(Number(seconds) || 0));
+    var m = Math.floor(t / 60);
+    var s = t % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function durationReady() {
+    return isFinite(audioEl.duration) && audioEl.duration > 0;
+  }
+
+  function currentDuration() {
+    return durationReady() ? audioEl.duration : 0;
+  }
+
+  function currentTimeSafe() {
+    if (pendingSeek != null && isFinite(pendingSeek)) return pendingSeek;
+    var t = audioEl.currentTime;
+    return isFinite(t) ? t : 0;
+  }
+
+  function trackStamp(item) {
+    var src = item && item.src || "";
+    var match = String(src).match(/audio\/([^/]+)\/([^/?#]+)\.mp3/i);
+    if (!match) return null;
+    return { album: match[1], track: match[2] };
+  }
+
+  function loadPeaks(item) {
+    activePeaks = null;
+    lastWaveKey = "";
+    var stamp = trackStamp(item);
+    if (!stamp) {
+      drawWave();
+      return;
+    }
+    if (peaksCache[stamp.album]) {
+      activePeaks = peaksCache[stamp.album][stamp.track] || null;
+      drawWave();
+      return;
+    }
+    if (peaksPending[stamp.album]) {
+      peaksPending[stamp.album].push(stamp);
+      drawWave();
+      return;
+    }
+    peaksPending[stamp.album] = [stamp];
+    fetch("peaks/" + encodeURIComponent(stamp.album) + ".json").then(function (response) {
+      if (!response.ok) throw new Error("missing");
+      return response.json();
+    }).then(function (data) {
+      peaksCache[stamp.album] = data && typeof data === "object" ? data : {};
+    }).catch(function () {
+      peaksCache[stamp.album] = {};
+    }).then(function () {
+      var waiting = peaksPending[stamp.album] || [];
+      delete peaksPending[stamp.album];
+      var current = trackStamp(currentItem());
+      if (current && current.album === stamp.album) {
+        activePeaks = peaksCache[stamp.album][current.track] || null;
+      }
+      lastWaveKey = "";
+      drawWave();
+    });
+    drawWave();
+  }
+
+  function lyricAt(time) {
+    if (!lyricLines.length) return null;
+    var idx = -1;
+    for (var i = 0; i < lyricLines.length; i++) {
+      if (lyricLines[i].time <= time + 0.03) idx = i;
+      else break;
+    }
+    if (idx < 0) return { time: 0, text: "" };
+    return lyricLines[idx];
+  }
+
+  function drawWave() {
+    if (!waveCanvas || !seekEl) return;
+    var w = seekEl.clientWidth;
+    var h = seekEl.clientHeight;
+    if (w < 2 || h < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var bw = Math.max(1, Math.round(w * dpr));
+    var bh = Math.max(1, Math.round(h * dpr));
+    if (waveCanvas.width !== bw || waveCanvas.height !== bh) {
+      waveCanvas.width = bw;
+      waveCanvas.height = bh;
+    }
+    var c = waveCanvas.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var mobile = window.innerWidth < 700;
+    var mid = h * 0.46;
+    var maxH = mobile ? 11 : 13.5;
+    var dur = currentDuration();
+    var cur = currentTimeSafe();
+    var prog = dur ? Math.max(0, Math.min(1, cur / dur)) : 0;
+    c.fillStyle = "rgba(224,162,74,0.34)";
+    c.fillRect(0, mid - 0.5, w, 1);
+    var peaks = activePeaks;
+    if (peaks && peaks.length) {
+      var n = peaks.length;
+      var step = w / n;
+      var barW = Math.max(1, step * 0.52);
+      for (var i = 0; i < n; i++) {
+        var x = (i + 0.5) * step;
+        var f = (i + 0.5) / n;
+        var amp = Math.max(1.1, (Number(peaks[i]) || 0) / 100 * maxH);
+        if (f <= prog) {
+          var t = prog > 0 ? f / prog : 0;
+          var r = Math.round(107 + (224 - 107) * t);
+          var g = Math.round(26 + (162 - 26) * t);
+          var b = Math.round(36 + (74 - 36) * t);
+          c.fillStyle = "rgba(" + r + "," + g + "," + b + ",0.92)";
+        } else {
+          c.fillStyle = "rgba(232, 220, 192, 0.36)";
+        }
+        c.fillRect(x - barW / 2, mid - amp, barW, amp * 2);
+      }
+    } else {
+      var gy = mid - 1.5;
+      c.fillStyle = "rgba(232, 220, 192, 0.16)";
+      c.fillRect(0, gy, w, 3);
+      if (prog > 0) {
+        var grd = c.createLinearGradient(0, 0, w * prog, 0);
+        grd.addColorStop(0, "#6B1A24");
+        grd.addColorStop(0.3, "#8d2a2c");
+        grd.addColorStop(0.68, "#c4703a");
+        grd.addColorStop(1, "#E0A24A");
+        c.fillStyle = grd;
+        c.fillRect(0, gy, w * prog, 3);
+      }
+    }
+    if (dur && lyricLines.length) {
+      for (var li = 0; li < lyricLines.length; li++) {
+        var line = lyricLines[li];
+        if (line.time <= 0.5) continue;
+        var prev = lyricLines[li - 1];
+        var gap = prev ? line.time - prev.time : 0;
+        var section = !line.text || gap >= 12 || (prev && !prev.text);
+        var tx = line.time / dur * w;
+        var y0 = mid + maxH + 3;
+        if (section) {
+          c.fillStyle = "rgba(224,162,74,0.95)";
+          c.save();
+          c.translate(tx, y0 + 3);
+          c.rotate(Math.PI / 4);
+          c.fillRect(-2, -2, 4, 4);
+          c.restore();
+        } else {
+          c.fillStyle = line.time <= cur ? "rgba(255, 226, 170, 0.75)" : "rgba(232,220,192,0.45)";
+          c.fillRect(tx - 0.5, y0, 1, 4);
+        }
+      }
+    }
+  }
+
+  function paintTimeline() {
+    if (!timelineEl || timelineEl.hidden) return;
+    var dur = currentDuration();
+    var cur = currentTimeSafe();
+    if (elapsedEl) elapsedEl.textContent = formatStamp(cur);
+    if (totalEl) {
+      if (remainMode && dur) totalEl.textContent = "-" + formatStamp(Math.max(0, dur - cur));
+      else totalEl.textContent = formatStamp(dur);
+      totalEl.setAttribute("aria-label", remainMode ? "Show total duration" : "Show remaining time");
+    }
+    var pct = dur ? Math.max(0, Math.min(100, cur / dur * 100)) : 0;
+    if (playheadEl) playheadEl.style.left = pct + "%";
+    if (seekEl) {
+      seekEl.setAttribute("aria-valuemax", String(Math.round(dur)));
+      seekEl.setAttribute("aria-valuenow", String(Math.round(cur)));
+      seekEl.setAttribute("aria-valuetext", formatStamp(cur));
+    }
+    var key = [Math.round(cur * 4), Math.round(dur), activePeaks ? activePeaks.length : 0, lyricLines.length, seekEl ? seekEl.clientWidth : 0].join(":");
+    if (key !== lastWaveKey) {
+      lastWaveKey = key;
+      drawWave();
+    }
+  }
+
+  function applySeek(seconds) {
+    var dur = currentDuration();
+    if (!dur) {
+      pendingSeek = seconds;
+      if (!assignedSrc && currentItem()) prepareTrack();
+      try { audioEl.load(); } catch (e) {}
+      paintTimeline();
+      return;
+    }
+    var t = Math.max(0, Math.min(dur, seconds));
+    pendingSeek = null;
+    try { audioEl.currentTime = t; } catch (e) {}
+    paintTimeline();
+    syncLyrics();
+  }
+
+  function seekBy(delta) {
+    if (!playlist.length) return;
+    if (!assignedSrc && currentItem()) prepareTrack();
+    var dur = currentDuration();
+    var base = currentTimeSafe();
+    if (!dur) {
+      pendingSeek = Math.max(0, base + delta);
+      try { audioEl.load(); } catch (e) {}
+      paintTimeline();
+      return;
+    }
+    applySeek(base + delta);
+  }
+
+  function timeFromPointer(event) {
+    var rect = seekEl.getBoundingClientRect();
+    var x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+    var dur = currentDuration();
+    if (!rect.width || !dur) return 0;
+    return x / rect.width * dur;
+  }
+
+  function placeTip(time) {
+    if (!tipEl || !seekEl) return;
+    var dur = currentDuration();
+    var pct = dur ? time / dur * 100 : 0;
+    hoverEl.hidden = false;
+    hoverEl.style.left = pct + "%";
+    tipEl.hidden = false;
+    tipTimeEl.textContent = formatStamp(time);
+    var item = currentItem();
+    if (!item || !item.lyrics) {
+      tipLineEl.textContent = "";
+    } else {
+      var line = lyricAt(time);
+      tipLineEl.textContent = line && line.text ? line.text : "Instrumental";
+    }
+    tipEl.style.left = pct + "%";
+    var tipBox = tipEl.getBoundingClientRect();
+    var pad = 8;
+    var shift = 0;
+    if (tipBox.left < pad) shift = pad - tipBox.left;
+    if (tipBox.right > window.innerWidth - pad) shift = window.innerWidth - pad - tipBox.right;
+    if (shift) {
+      var width = seekEl.getBoundingClientRect().width || 1;
+      tipEl.style.left = (pct + shift / width * 100) + "%";
+    }
+  }
+
+  function hideTip() {
+    if (hoverEl) hoverEl.hidden = true;
+    if (tipEl) tipEl.hidden = true;
+    hoverTime = null;
+  }
+
+  function holdTimeline() {
+    timelineHold = true;
+    revealControls();
+  }
+
+  function releaseTimeline() {
+    if (dragSeek) return;
+    timelineHold = false;
+    revealControls();
+  }
+
+  if (seekEl) {
+    seekEl.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      dragSeek = true;
+      holdTimeline();
+      try { seekEl.setPointerCapture(event.pointerId); } catch (e) {}
+      if (!assignedSrc && currentItem()) prepareTrack();
+      var t = timeFromPointer(event);
+      hoverTime = t;
+      applySeek(t);
+      placeTip(t);
+      event.preventDefault();
+    });
+    seekEl.addEventListener("pointermove", function (event) {
+      var touch = event.pointerType === "touch" || event.pointerType === "pen";
+      if (dragSeek) {
+        var t = timeFromPointer(event);
+        hoverTime = t;
+        applySeek(t);
+        placeTip(t);
+        return;
+      }
+      if (touch) return;
+      holdTimeline();
+      var ht = timeFromPointer(event);
+      hoverTime = ht;
+      placeTip(ht);
+    });
+    function endDrag(event) {
+      if (!dragSeek) return;
+      dragSeek = false;
+      if (event && event.pointerType !== "touch") placeTip(timeFromPointer(event));
+      else hideTip();
+      releaseTimeline();
+    }
+    seekEl.addEventListener("pointerup", endDrag);
+    seekEl.addEventListener("pointercancel", endDrag);
+    seekEl.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      holdTimeline();
+    });
+    seekEl.addEventListener("pointerleave", function () {
+      if (dragSeek) return;
+      hideTip();
+      releaseTimeline();
+    });
+    seekEl.addEventListener("focus", holdTimeline);
+    seekEl.addEventListener("blur", function () {
+      hideTip();
+      releaseTimeline();
+    });
+  }
+  if (totalEl) {
+    totalEl.addEventListener("click", function (event) {
+      event.stopPropagation();
+      remainMode = !remainMode;
+      try { localStorage.setItem("eam-visualizer-remain", remainMode ? "1" : "0"); } catch (e) {}
+      paintTimeline();
+      revealControls();
+    });
+  }
+  if (timelineEl) {
+    timelineEl.addEventListener("pointerenter", holdTimeline);
+    timelineEl.addEventListener("pointerleave", function () {
+      if (!dragSeek) {
+        hideTip();
+        releaseTimeline();
+      }
+    });
+  }
+  audioEl.addEventListener("loadedmetadata", function () {
+    if (pendingSeek != null && durationReady()) {
+      var t = pendingSeek;
+      pendingSeek = null;
+      applySeek(t);
+    } else {
+      paintTimeline();
+    }
+  });
+  audioEl.addEventListener("timeupdate", paintTimeline);
+  audioEl.addEventListener("durationchange", paintTimeline);
+
   function revealControls() {
     controls.classList.remove("is-idle");
     document.documentElement.classList.remove("cursor-hidden");
     clearTimeout(hideTimer);
-    if (listOpen) return;
+    if (listOpen || timelineHold) return;
     hideTimer = setTimeout(function () {
       controls.classList.add("is-idle");
       syncCursorHide();
@@ -1345,10 +1720,14 @@
       lyricLines = parseLrc(text);
       lyricIndex = -2;
       syncLyrics();
+      lastWaveKey = "";
+      drawWave();
     }).catch(function () {
       if (token !== lyricToken) return;
       lyricLines = [];
       paintLyrics(-1);
+      lastWaveKey = "";
+      drawWave();
     });
   }
 
@@ -1534,6 +1913,10 @@
       if (event.target && event.target.classList && event.target.classList.contains("track")) return;
       event.preventDefault();
       togglePlay();
+    } else if (event.shiftKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      seekBy(event.key === "ArrowRight" ? 5 : -5);
+      revealControls();
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
@@ -1582,8 +1965,15 @@
     window.visualViewport.addEventListener("resize", scheduleResize);
   }
   if (window.ResizeObserver && controls) {
-    const barObserver = new ResizeObserver(function () { measureChrome(); });
+    const barObserver = new ResizeObserver(function () {
+      measureChrome();
+      drawWave();
+    });
     barObserver.observe(controls);
+  }
+  if (window.ResizeObserver && seekEl) {
+    const waveObserver = new ResizeObserver(function () { drawWave(); });
+    waveObserver.observe(seekEl);
   }
   resize();
   readVolume();
@@ -1639,7 +2029,8 @@
       if (picked >= 0) showTrackArt = true;
       setPlayingUI(false);
       cue(picked >= 0 ? picked : 0);
-      if (picked >= 0) prepareTrack();
+      prepareTrack();
+      try { audioEl.load(); } catch (e) {}
       renderTracklist();
       if (location.hash === "#previews") setListOpen(true);
     });
