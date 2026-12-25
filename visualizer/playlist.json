@@ -2,6 +2,78 @@
   "_note": "tracks play newest album first, then the next. Each item is {album, title, src}. src is relative to visualizer/. Optional released is YYYY-MM-DD when the day is confirmed. EcceH.text (Revalued) uses side-a-16x9.jpg for Side A (tracks 1-3) and side-b-16x9.jpg for Side B (tracks 4-5) while a track plays. Optional lyrics is a path relative to visualizer/, matching the audio name.",
   "tracks": [
     {
+      "album": "War & Peace",
+      "title": "Mir",
+      "src": "audio/war-and-peace/01-mir.mp3",
+      "lyrics": "lyrics/war-and-peace/01-mir.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Sky over Austerlitz",
+      "src": "audio/war-and-peace/02-sky-over-austerlitz.mp3",
+      "lyrics": "lyrics/war-and-peace/02-sky-over-austerlitz.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Uncle's dance",
+      "src": "audio/war-and-peace/03-uncles-dance.mp3",
+      "lyrics": "lyrics/war-and-peace/03-uncles-dance.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "The comet (Interlude)",
+      "src": "audio/war-and-peace/04-the-comet-interlude.mp3",
+      "lyrics": "lyrics/war-and-peace/04-the-comet-interlude.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Borodino",
+      "src": "audio/war-and-peace/05-borodino.mp3",
+      "lyrics": "lyrics/war-and-peace/05-borodino.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Moscow burning",
+      "src": "audio/war-and-peace/06-moscow-burning.mp3",
+      "lyrics": "lyrics/war-and-peace/06-moscow-burning.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Karataev",
+      "src": "audio/war-and-peace/07-karataev.mp3",
+      "lyrics": "lyrics/war-and-peace/07-karataev.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
+      "album": "War & Peace",
+      "title": "Freedom and necessity",
+      "src": "audio/war-and-peace/08-freedom-and-necessity.mp3",
+      "lyrics": "lyrics/war-and-peace/08-freedom-and-necessity.lrc",
+      "art": "assets/war-and-peace/side-a-16x9.jpg",
+      "cover": "assets/war-and-peace/cover-1200.jpg",
+      "released": "2026-12-27"
+    },
+    {
       "album": "White nights (Redreamed)",
       "title": "White nights dreamer - Redreamed",
       "src": "audio/white-nights-redreamed/01-white-nights-dreamer-redreamed.mp3",
